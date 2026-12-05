@@ -1,0 +1,7 @@
+{{- /* Etiqueta que indica el software de un ejemplo.  Uso: {{< sw "PHP 8.4" >}} · {{< sw "WordPress" >}} · {{< sw "MariaDB" >}} · {{< sw "Docker" >}} */ -}}
+{{- $v := .Get 0 | default "Linux" -}}
+{{- $l := lower $v -}}
+{{- $c := "linux" -}}
+{{- if or (in $l "php") (in $l "wordpress") (in $l "wp-cli") (in $l "joomla") (in $l "drupal") (in $l "moodle") }}{{ $c = "pve" }}{{ else if or (in $l "docker") (in $l "compose") (in $l "podman") }}{{ $c = "alt" }}{{ else if or (in $l "mariadb") (in $l "mysql") (in $l "apache") (in $l "nginx") (in $l "postgres") }}{{ $c = "fw" }}{{ else if or (in $l "nextcloud") (in $l "collabora") (in $l "onlyoffice") (in $l "windows") }}{{ $c = "win" }}{{ end -}}
+<span class="sad-sw sad-sw--{{ $c }}">{{ $v }}</span>
+{{- /**/ -}}
