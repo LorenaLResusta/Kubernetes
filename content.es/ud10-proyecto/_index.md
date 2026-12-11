@@ -130,5 +130,5 @@ Recuerda poner `app: copia-bd` en `jobTemplate.spec.template.metadata.labels` de
 
 ## Y después
 
-- En **Despliegue de contenedores** harás algo muy parecido con *BiciAlacant* ([práctica 3.10](https://lorenalresusta.github.io/Despliegue-Contenedores/ud03-kubernetes/ud03-practicas/#práctica-310--bicialacant-en-kubernetes) y [práctica 5.8](https://lorenalresusta.github.io/Despliegue-Contenedores/ud05-seguridad-monitorizacion/ud05-practicas/#práctica-58--práctica-final-bicialacant-en-alta-disponibilidad)), en un clúster de varios nodos montado con kubeadm, con MetalLB, Gateway API, Calico, Prometheus y Loki.
+- En **Despliegue de contenedores** harás algo muy parecido con *MiTienda* ([práctica 3.10](https://lorenalresusta.github.io/Despliegue-Contenedores/ud03-kubernetes/ud03-practicas/#práctica-310--mitienda-en-kubernetes) y [práctica 5.8](https://lorenalresusta.github.io/Despliegue-Contenedores/ud05-seguridad-monitorizacion/ud05-practicas/#práctica-58--práctica-final-mitienda-en-alta-disponibilidad)), en un clúster de varios nodos montado con kubeadm, con MetalLB, Gateway API, Calico, Prometheus y Loki.
 - En **Mantenimiento de contenedores** vigilarás un sistema así: métricas y alarmas, registros centralizados, copias con Velero, actualizaciones y, al final, su baja ordenada.
