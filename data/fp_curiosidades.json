@@ -1,0 +1,148 @@
+{
+ "paginas": {
+  "ud01-que-es-kubernetes/ud01-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "El timonel de siete radios",
+    "texto": "Kubernetes significa «timonel» en griego, y K8s abrevia las 8 letras del medio. El timón del logo tiene siete radios en homenaje a su nombre en clave interno, «Project Seven».",
+    "fuente": "Wikipedia · Kubernetes",
+    "url": "https://es.wikipedia.org/wiki/Kubernetes"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Borg, el abuelo de Kubernetes",
+    "texto": "Google gestionó durante más de una década sus servicios con un sistema interno llamado Borg. En 2015 publicó cómo funcionaba, y muchas ideas de Kubernetes (pods, etiquetas, planificador) vienen de ahí.",
+    "fuente": "Google Research · Large-scale cluster management at Google with Borg",
+    "url": "https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/"
+   }
+  ],
+  "ud02-pods/ud02-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Un pod es una manada de ballenas",
+    "texto": "En inglés «pod» es un grupo de ballenas: un guiño a la ballena de Docker. Igual que una manada, un pod agrupa uno o varios contenedores que viven juntos y comparten red.",
+    "fuente": "Kubernetes Docs · Pods",
+    "url": "https://kubernetes.io/docs/concepts/workloads/pods/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Pokémon GO",
+    "texto": "En 2016 Pokémon GO funcionaba sobre Google Kubernetes Engine. El tráfico del lanzamiento fue unas 50 veces mayor que el previsto y el clúster tuvo que crecer sobre la marcha.",
+    "fuente": "Google Cloud Blog · Bringing Pokémon GO to life",
+    "url": "https://cloud.google.com/blog/products/containers-kubernetes/bringing-pokemon-go-to-life-on-google-cloud"
+   }
+  ],
+  "ud03-deployments/ud03-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Despliegues canario",
+    "texto": "El nombre viene de los mineros, que bajaban un canario a la mina para detectar gases: si el pájaro enfermaba, salían. Un despliegue canario envía la versión nueva a unos pocos usuarios primero.",
+    "fuente": "Wikipedia · Sentinel species",
+    "url": "https://en.wikipedia.org/wiki/Sentinel_species"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "440 millones en 45 minutos",
+    "texto": "En 2012 Knight Capital desplegó a mano código nuevo en 7 de sus 8 servidores. El octavo reactivó una función antigua que lanzó millones de órdenes de bolsa por error. Perdió 440 millones de dólares en 45 minutos.",
+    "fuente": "Wikipedia · Knight Capital Group",
+    "url": "https://en.wikipedia.org/wiki/Knight_Capital_Group"
+   }
+  ],
+  "ud04-services/ud04-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Cada Service tiene nombre DNS",
+    "texto": "Dentro del clúster un Service se encuentra como nombre.espacio.svc.cluster.local. Desde Kubernetes 1.13, CoreDNS es el DNS por defecto que resuelve esos nombres.",
+    "fuente": "Kubernetes Docs · DNS for Services and Pods",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Seis horas sin Facebook",
+    "texto": "El 4 de octubre de 2021 un cambio de configuración retiró las rutas BGP de los servidores DNS de Facebook. Facebook, Instagram y WhatsApp desaparecieron de Internet unas seis horas. Sin nombres que resolver, nadie encuentra el servicio.",
+    "fuente": "Engineering at Meta · Outage details",
+    "url": "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/"
+   }
+  ],
+  "ud05-configuracion/ud05-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Un Secret no está cifrado",
+    "texto": "Por defecto un Secret de Kubernetes solo está codificado en base64, que cualquiera puede decodificar. Para protegerlo de verdad hay que cifrarlo en etcd y limitar quién puede leerlo con RBAC.",
+    "fuente": "Kubernetes Docs · Secrets",
+    "url": "https://kubernetes.io/docs/concepts/configuration/secret/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "La consola de Tesla",
+    "texto": "En 2018 investigadores de RedLock encontraron una consola de Kubernetes de Tesla sin contraseña. Dentro había credenciales de AWS, y alguien ya las usaba para minar criptomonedas.",
+    "fuente": "CNBC · Hackers hijack Tesla's cloud",
+    "url": "https://www.cnbc.com/2018/02/21/hackers-hijack-teslas-cloud-system-to-mine-cryptocurrency-redlock.html"
+   }
+  ],
+  "ud06-almacenamiento/ud06-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "StatefulSet se llamaba PetSet",
+    "texto": "Hasta Kubernetes 1.5 (2016) el objeto para aplicaciones con estado se llamaba PetSet, de «mascota»: pods con nombre propio que no se sustituyen a la ligera, como una base de datos.",
+    "fuente": "Kubernetes Blog · StatefulSet",
+    "url": "https://kubernetes.io/blog/2016/12/statefulset-run-scale-stateful-applications-in-kubernetes/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Mascotas o ganado",
+    "texto": "La metáfora «pets vs cattle» (servidores mascota, que se cuidan uno a uno, frente a ganado, que se sustituye) la popularizó Randy Bias a partir de una charla de Bill Baker. Los volúmenes persistentes existen para que los datos sobrevivan aunque el pod sea «ganado».",
+    "fuente": "Cloudscaling · The history of pets vs cattle",
+    "url": "https://cloudscaling.com/blog/cloud-computing/the-history-of-pets-vs-cattle/"
+   }
+  ],
+  "ud07-ingress/ud07-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Gateway API, el sucesor de Ingress",
+    "texto": "En octubre de 2023 la Gateway API llegó a su versión 1.0. Separa responsabilidades (quien gestiona la infraestructura y quien publica rutas) y es la evolución oficial de Ingress.",
+    "fuente": "Kubernetes Blog · Gateway API v1.0",
+    "url": "https://kubernetes.io/blog/2023/10/31/gateway-api-ga/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "IngressNightmare",
+    "texto": "En marzo de 2025 se publicó CVE-2025-1974, una vulnerabilidad crítica (9,8) del controlador ingress-nginx que permitía ejecutar código y leer los Secrets de todo el clúster. Miles de clústeres expuestos tuvieron que actualizar con urgencia.",
+    "fuente": "Kubernetes Blog · ingress-nginx CVE-2025-1974",
+    "url": "https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/"
+   }
+  ],
+  "ud08-salud-recursos/ud08-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "¿Por qué el código 137?",
+    "texto": "Cuando un contenedor supera su límite de memoria el núcleo lo mata con SIGKILL (señal 9), y el código de salida es 128 + 9 = 137. Por eso «OOMKilled» y «137» van siempre juntos.",
+    "fuente": "Kubernetes Docs · Assign memory resources",
+    "url": "https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Una expresión regular al 100 % de CPU",
+    "texto": "El 2 de julio de 2019 una regla con una expresión regular mal escrita disparó al 100 % la CPU de los servidores de Cloudflare en todo el mundo durante 27 minutos. Los límites y las sondas existen para contener estos fallos.",
+    "fuente": "Cloudflare Blog · Details of the July 2, 2019 outage",
+    "url": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/"
+   }
+  ],
+  "ud09-helm-buenas-practicas/ud09-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Helm 3 eliminó Tiller",
+    "texto": "Helm nació en 2015 en un hackathon de la empresa Deis. Helm 2 necesitaba Tiller, un componente dentro del clúster con muchos permisos; Helm 3 (2019) lo eliminó, sobre todo por seguridad.",
+    "fuente": "Helm Blog · Helm 3 released",
+    "url": "https://helm.sh/blog/helm-3-released/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El día de Pi que se cayó Reddit",
+    "texto": "El 14 de marzo de 2023 Reddit estuvo caído más de cinco horas tras actualizar Kubernetes a la 1.24: una etiqueta de nodo había cambiado de nombre y una configuración antigua dejó de funcionar. Prueba las actualizaciones en un entorno de pruebas.",
+    "fuente": "r/RedditEng · You broke Reddit: the Pi-Day outage",
+    "url": "https://www.reddit.com/r/RedditEng/comments/11xx5o0/you_broke_reddit_the_piday_outage/"
+   }
+  ]
+ }
+}
