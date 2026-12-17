@@ -1,5 +1,5 @@
 {{- /* «¿Sabías que…?» y «Caso real» de la unidad (data/fp_curiosidades.json, generado por FP/tools/curiosidades.py).
-     Solo en castellano. Se pintan al final y un script los coloca entre los apartados de la página. */ -}}
+     Solo en castellano. Se pintan al final y un script los reparte entre los apartados de la página (2 o más cajas). */ -}}
 {{- if and .File (in (slice "es" "") site.Language.Lang) -}}
 {{- with hugo.Data.fp_curiosidades -}}{{- with index .paginas (replace $.File.Path "\\" "/") -}}
 <div class="fpc-cajas" id="fpc-cajas">
@@ -17,8 +17,11 @@
 var art=document.querySelector(".book-page article.markdown")||w.parentNode;
 var h=[].filter.call(art.querySelectorAll("h2"),function(x){return !x.closest(".fpr,.fpr-box,.fpc,details,.book-tabs")});
 var c=w.querySelectorAll(".fpc");if(!c.length)return;
-var pos=h.length>=3?[1,Math.max(2,Math.round(h.length*2/3))]:(h.length==2?[1,-1]:[-1,-1]);
-[].forEach.call(c,function(b,i){var k=pos[i]===undefined?-1:pos[i];var t=h[k];if(t)t.parentNode.insertBefore(b,t);else art.appendChild(b)});
+var n=c.length,pos=n<=2?(h.length>=3?[1,Math.max(2,Math.round(h.length*2/3))]:(h.length==2?[1,-1]:[-1,-1])):[].map.call(c,function(_,i){return h.length>=3?Math.min(h.length-1,Math.max(1,Math.round((i+1)*h.length/(n+1)))):-1});
+var ocup=function(t){var p=t.previousElementSibling;while(p&&p.tagName=="HR")p=p.previousElementSibling;return p&&p.classList.contains("fpc")};
+[].forEach.call(c,function(b,i){var k=pos[i]===undefined?-1:pos[i];var t=h[k];
+if(t&&ocup(t))for(var j=1;j<h.length;j++){if(k+j<h.length-1&&!ocup(h[k+j])){t=h[k+j];break}if(k-j>=1&&!ocup(h[k-j])){t=h[k-j];break}}
+if(t)t.parentNode.insertBefore(b,t);else art.appendChild(b)});
 w.remove()})();
 </script>
 {{- end -}}{{- end -}}
