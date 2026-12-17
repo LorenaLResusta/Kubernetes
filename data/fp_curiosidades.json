@@ -14,6 +14,20 @@
     "texto": "Google gestionó durante más de una década sus servicios con un sistema interno llamado Borg. En 2015 publicó cómo funcionaba, y muchas ideas de Kubernetes (pods, etiquetas, planificador) vienen de ahí.",
     "fuente": "Google Research · Large-scale cluster management at Google with Borg",
     "url": "https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/"
+   },
+   {
+    "tipo": "sabias",
+    "titulo": "¿Por qué K8s?",
+    "texto": "Es un numerónimo: entre la «K» y la «s» de Kubernetes hay ocho letras. Lo mismo pasa con i18n (internationalization) o a11y (accessibility).",
+    "fuente": "kubernetes.io · Overview",
+    "url": "https://kubernetes.io/docs/concepts/overview/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Un clúster de 7 500 nodos para entrenar IA",
+    "texto": "OpenAI contó en 2021 cómo había escalado un único clúster de Kubernetes hasta 7 500 nodos para entrenar modelos como GPT-3, CLIP o DALL·E. Para llegar ahí tuvo que ajustar etcd, el servidor de API y la monitorización.",
+    "fuente": "OpenAI · Scaling Kubernetes to 7,500 nodes",
+    "url": "https://openai.com/index/scaling-kubernetes-to-7500-nodes/"
    }
   ],
   "ud02-pods/ud02-teoria.md": [
@@ -30,6 +44,20 @@
     "texto": "En 2016 Pokémon GO funcionaba sobre Google Kubernetes Engine. El tráfico del lanzamiento fue unas 50 veces mayor que el previsto y el clúster tuvo que crecer sobre la marcha.",
     "fuente": "Google Cloud Blog · Bringing Pokémon GO to life",
     "url": "https://cloud.google.com/blog/products/containers-kubernetes/bringing-pokemon-go-to-life-on-google-cloud"
+   },
+   {
+    "tipo": "sabias",
+    "titulo": "En cada pod hay un contenedor que no hace nada",
+    "texto": "Cada pod arranca un contenedor mínimo, «pause», que solo crea y mantiene los espacios de nombres (red, IPC…) que comparten los demás contenedores del pod. Por eso todos los contenedores de un pod tienen la misma IP y se hablan por localhost.",
+    "fuente": "Ian Lewis · The Almighty Pause Container",
+    "url": "https://www.ianlewis.org/en/almighty-pause-container"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El CERN analiza el LHC con Kubernetes",
+    "texto": "El CERN, que genera petabytes de datos con el Gran Colisionador de Hadrones, usa Kubernetes para lanzar sus trabajos de análisis: aprovisionar un nuevo clúster pasó de horas a minutos y puede añadir capacidad en la nube pública cuando la necesita.",
+    "fuente": "kubernetes.io · Case study: CERN",
+    "url": "https://kubernetes.io/case-studies/cern/"
    }
   ],
   "ud03-deployments/ud03-teoria.md": [
@@ -46,6 +74,20 @@
     "texto": "En 2012 Knight Capital desplegó a mano código nuevo en 7 de sus 8 servidores. El octavo reactivó una función antigua que lanzó millones de órdenes de bolsa por error. Perdió 440 millones de dólares en 45 minutos.",
     "fuente": "Wikipedia · Knight Capital Group",
     "url": "https://en.wikipedia.org/wiki/Knight_Capital_Group"
+   },
+   {
+    "tipo": "sabias",
+    "titulo": "Un Deployment recuerda 10 versiones",
+    "texto": "Cada vez que cambias la plantilla de un Deployment se crea un ReplicaSet nuevo y el anterior se queda con 0 réplicas. Por defecto se guardan 10 (.spec.revisionHistoryLimit): son las versiones a las que puedes volver con kubectl rollout undo.",
+    "fuente": "kubernetes.io · Deployments",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Un cambio a todo el planeta a la vez",
+    "texto": "El 12 de junio de 2025 una política con campos vacíos se replicó en segundos a todas las regiones de Google Cloud y provocó un fallo en Service Control que tumbó durante horas servicios de Google y de sus clientes. El código nuevo no estaba tras un feature flag ni se desplegó de forma gradual: justo lo que hace un rolling update o un canario.",
+    "fuente": "Google Cloud Service Health · Incident report (jun. 2025)",
+    "url": "https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW"
    }
   ],
   "ud04-services/ud04-teoria.md": [
@@ -62,6 +104,20 @@
     "texto": "El 4 de octubre de 2021 un cambio de configuración retiró las rutas BGP de los servidores DNS de Facebook. Facebook, Instagram y WhatsApp desaparecieron de Internet unas seis horas. Sin nombres que resolver, nadie encuentra el servicio.",
     "fuente": "Engineering at Meta · Outage details",
     "url": "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/"
+   },
+   {
+    "tipo": "sabias",
+    "titulo": "Los NodePort viven entre 30000 y 32767",
+    "texto": "Si no eliges puerto, un Service de tipo NodePort recibe uno del rango 30000-32767, que se puede cambiar con la opción --service-node-port-range del servidor de API. Así no choca con los puertos habituales de los nodos.",
+    "fuente": "kubernetes.io · Service",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Monzo: un banco caído por el descubrimiento de servicios",
+    "texto": "En octubre de 2017 el banco británico Monzo se quedó sin pagos. Un fallo de Kubernetes impidió que linkerd (su malla de servicios) supiera dónde estaban los pods y, al reiniciarlo, una incompatibilidad de versiones extendió el problema a toda la plataforma. Lo contaron en abierto en la KubeCon de 2018.",
+    "fuente": "InfoQ · Monzo Outage Post Mortem",
+    "url": "https://www.infoq.com/news/2017/11/Monzo-Outage-Post-Mortem"
    }
   ],
   "ud05-configuracion/ud05-teoria.md": [
@@ -78,6 +134,20 @@
     "texto": "En 2018 investigadores de RedLock encontraron una consola de Kubernetes de Tesla sin contraseña. Dentro había credenciales de AWS, y alguien ya las usaba para minar criptomonedas.",
     "fuente": "CNBC · Hackers hijack Tesla's cloud",
     "url": "https://www.cnbc.com/2018/02/21/hackers-hijack-teslas-cloud-system-to-mine-cryptocurrency-redlock.html"
+   },
+   {
+    "tipo": "sabias",
+    "titulo": "Un ConfigMap no pasa de 1 MiB",
+    "texto": "Los datos de un ConfigMap no pueden superar 1 MiB, porque se guardan en etcd junto al resto del estado del clúster. Para ficheros grandes hay que montar un volumen o usar un almacén externo.",
+    "fuente": "kubernetes.io · ConfigMaps",
+    "url": "https://kubernetes.io/docs/concepts/configuration/configmap/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Codecov y las variables de entorno",
+    "texto": "En 2021 unos atacantes modificaron el script de subida de Codecov que miles de proyectos ejecutaban en su integración continua. Durante dos meses envió a un servidor ajeno las variables de entorno de cada ejecución, con tokens y claves dentro. Por eso los secretos se limitan a lo que cada proceso necesita y se rotan.",
+    "fuente": "Codecov · Security update (abril 2021)",
+    "url": "https://about.codecov.io/security-update/"
    }
   ],
   "ud06-almacenamiento/ud06-teoria.md": [
@@ -94,6 +164,20 @@
     "texto": "La metáfora «pets vs cattle» (servidores mascota, que se cuidan uno a uno, frente a ganado, que se sustituye) la popularizó Randy Bias a partir de una charla de Bill Baker. Los volúmenes persistentes existen para que los datos sobrevivan aunque el pod sea «ganado».",
     "fuente": "Cloudscaling · The history of pets vs cattle",
     "url": "https://cloudscaling.com/blog/cloud-computing/the-history-of-pets-vs-cattle/"
+   },
+   {
+    "tipo": "sabias",
+    "titulo": "Borrar el PVC puede borrar el disco",
+    "texto": "Los volúmenes creados de forma dinámica por una StorageClass heredan su reclaimPolicy, que por defecto es Delete: al borrar el PersistentVolumeClaim se borra también el disco. Para datos importantes conviene Retain.",
+    "fuente": "kubernetes.io · Persistent Volumes",
+    "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Zalando y cientos de PostgreSQL en Kubernetes",
+    "texto": "La tienda online Zalando publicó como software libre su operador de PostgreSQL, que crea clústeres con réplicas, copias y conmutación por error a partir de un manifiesto. Lo usa para gestionar sus propias bases de datos dentro de Kubernetes.",
+    "fuente": "GitHub · zalando/postgres-operator",
+    "url": "https://github.com/zalando/postgres-operator"
    }
   ],
   "ud07-ingress/ud07-teoria.md": [
@@ -110,6 +194,20 @@
     "texto": "En marzo de 2025 se publicó CVE-2025-1974, una vulnerabilidad crítica (9,8) del controlador ingress-nginx que permitía ejecutar código y leer los Secrets de todo el clúster. Miles de clústeres expuestos tuvieron que actualizar con urgencia.",
     "fuente": "Kubernetes Blog · ingress-nginx CVE-2025-1974",
     "url": "https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/"
+   },
+   {
+    "tipo": "sabias",
+    "titulo": "Ingress NGINX se jubila",
+    "texto": "En noviembre de 2025 Kubernetes anunció la retirada del controlador Ingress NGINX, uno de los más usados: mantenimiento mínimo hasta marzo de 2026 y después ni parches de seguridad. La recomendación es migrar a Gateway API o a otro controlador.",
+    "fuente": "kubernetes.io · Ingress NGINX Retirement",
+    "url": "https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Let's Encrypt revoca 3 millones de certificados",
+    "texto": "En marzo de 2020 Let's Encrypt descubrió un fallo al comprobar los registros CAA y tuvo que revocar unos 3 millones de certificados en pocos días. Quien usaba renovación automática (como cert-manager en un Ingress) apenas lo notó; quien los renovaba a mano tuvo prisas.",
+    "fuente": "Let's Encrypt · 2020.02.29 CAA Rechecking Bug",
+    "url": "https://community.letsencrypt.org/t/2020-02-29-caa-rechecking-bug/114591"
    }
   ],
   "ud08-salud-recursos/ud08-teoria.md": [
@@ -126,6 +224,20 @@
     "texto": "El 2 de julio de 2019 una regla con una expresión regular mal escrita disparó al 100 % la CPU de los servidores de Cloudflare en todo el mundo durante 27 minutos. Los límites y las sondas existen para contener estos fallos.",
     "fuente": "Cloudflare Blog · Details of the July 2, 2019 outage",
     "url": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/"
+   },
+   {
+    "tipo": "sabias",
+    "titulo": "Primero se desaloja a los BestEffort",
+    "texto": "Según sus requests y limits, cada pod tiene una clase de calidad de servicio: Guaranteed, Burstable o BestEffort. Cuando un nodo se queda sin recursos, Kubernetes desaloja primero los BestEffort (sin requests ni limits), luego los Burstable.",
+    "fuente": "kubernetes.io · Pod Quality of Service Classes",
+    "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Una actualización de systemd apagó Datadog",
+    "texto": "El 8 de marzo de 2023 una actualización de seguridad de systemd se instaló sola en decenas de miles de nodos de Datadog. Al reiniciarse la red se borraron las rutas que necesitaba Cilium, la red de sus clústeres de Kubernetes, y la plataforma tardó más de un día en recuperarse.",
+    "fuente": "Datadog · 2023-03-08 Incident",
+    "url": "https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/"
    }
   ],
   "ud09-helm-buenas-practicas/ud09-teoria.md": [
@@ -142,6 +254,36 @@
     "texto": "El 14 de marzo de 2023 Reddit estuvo caído más de cinco horas tras actualizar Kubernetes a la 1.24: una etiqueta de nodo había cambiado de nombre y una configuración antigua dejó de funcionar. Prueba las actualizaciones en un entorno de pruebas.",
     "fuente": "r/RedditEng · You broke Reddit: the Pi-Day outage",
     "url": "https://www.reddit.com/r/RedditEng/comments/11xx5o0/you_broke_reddit_the_piday_outage/"
+   },
+   {
+    "tipo": "sabias",
+    "titulo": "Helm nació en 2015",
+    "texto": "Helm nació el 15 de octubre de 2015 en la empresa Deis y se presentó en la primera KubeCon, en San Francisco. Su nombre sigue la metáfora náutica de Kubernetes: el timón con el que se maneja el barco.",
+    "fuente": "Helm blog · A History of Helm",
+    "url": "https://helm.sh/blog/helm-3-preview-pt1/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Spotify borró su clúster de producción (dos veces)",
+    "texto": "En la KubeCon Europe de 2019 un ingeniero de Spotify contó cómo habían borrado por error casi todos sus clústeres de producción, y dos veces. Casi nadie lo notó porque la plataforma anterior seguía funcionando en paralelo. Después pasaron a describir los clústeres con Terraform y a practicar copias y restauraciones con Velero.",
+    "fuente": "KubeCon EU 2019 · How Spotify Accidentally Deleted All its Kube Clusters (diapositivas)",
+    "url": "https://raw.githack.com/sbueringer/kubecon-slides/master/slides/2019-kubecon-eu/Keynote%20How%20Spotify%20Accidentally%20Deleted%20All%20its%20Kube%20Clusters%20with%20No%20User%20Impact%20-%20David%20Xia,%20Infrastructure%20Engineer,%20Spotify%20-%20KubeCon%20Europe%202019%20Keynote%20-%20David%20Xia%20-%20How%20Spotify%20Accidentally%20Deleted%20All%20Its%20Kube%20Clusters%20with%20No%20User%20Impac.pdf"
+   }
+  ],
+  "ud10-proyecto/_index.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Un examen de Kubernetes con la terminal abierta",
+    "texto": "La certificación CKA (Certified Kubernetes Administrator) de la Linux Foundation y la CNCF no es un test: se resuelve en una terminal, arreglando y desplegando cosas en clústeres reales con tiempo limitado. Un proyecto como este es el mejor entrenamiento.",
+    "fuente": "CNCF · Certified Kubernetes Administrator (CKA)",
+    "url": "https://www.cncf.io/training/certification/cka/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Una colección de desastres para aprender",
+    "texto": "Henning Jacobs (Zalando) reunió en k8s.af decenas de informes públicos de fallos con Kubernetes: DNS, límites de CPU, etcd, actualizaciones… Leer cómo fallaron otros es la forma más barata de no repetirlo en tu proyecto.",
+    "fuente": "Kubernetes Failure Stories (k8s.af)",
+    "url": "https://k8s.af/"
    }
   ]
  }
