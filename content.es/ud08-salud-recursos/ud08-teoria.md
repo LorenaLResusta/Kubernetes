@@ -179,6 +179,32 @@ flowchart LR
 > [!NOTE]
 > El HPA sube rápido y **baja despacio** (espera 5 minutos por defecto), para no estar subiendo y bajando sin parar. Y si usas HPA, **quita `replicas` del manifiesto del Deployment**: si no, cada `apply` deshace lo que ha decidido el HPA.
 
+{{< animacion titulo="HPA: más pods cuando sube la carga" alto="220" >}}
+nodos:
+  - {id: hpa, x: 90, y: 60, t: "HPA", sub: "objetivo: CPU 60 %", w: 150, h: 54, c: 5}
+  - {id: cpu, x: 90, y: 160, t: "CPU media", sub: "35 %", w: 150, h: 54, c: 4}
+  - {id: p1, x: 300, y: 110, t: "web", forma: circulo, r: 28, c: 1, lleno: true}
+  - {id: p2, x: 400, y: 110, t: "web", forma: circulo, r: 28, c: 1, lleno: true}
+  - {id: p3, x: 500, y: 110, t: "web", forma: circulo, r: 28, c: 2, lleno: true}
+  - {id: p4, x: 600, y: 110, t: "web", forma: circulo, r: 28, c: 2, lleno: true}
+  - {id: car, x: 450, y: 30, t: "", forma: texto, w: 300, h: 20}
+pasos:
+  - texto: "Dos pods y poca carga. El HPA mira cada 15 s el uso medio de CPU (por eso los pods necesitan `requests`)."
+    mostrar: [hpa, cpu, p1, p2, car]
+    cambiar: {car: "tráfico normal"}
+  - texto: "Llega una oleada de visitas (rebajas, un anuncio…). La CPU media sube al **90 %**, por encima del objetivo."
+    cambiar: {cpu: {sub: "90 %"}, car: "¡oleada de visitas!"}
+    resaltar: [cpu]
+  - texto: "El HPA calcula cuántos pods hacen falta (2 × 90/60 = 3, redondeando hacia arriba) y **sube las réplicas**. Aquí llega a 4 por margen."
+    mostrar: [p3, p4]
+    cambiar: {cpu: {sub: "45 %"}}
+    resaltar: [p3, p4]
+    viaje: [{de: hpa, a: p3, t: "+1", c: 5}, {de: hpa, a: p4, t: "+1", c: 5, tras: 300}]
+  - texto: "Cuando la carga baja, espera unos minutos (para no ir arriba y abajo) y **reduce** otra vez hasta el mínimo."
+    ocultar: [p3, p4]
+    cambiar: {cpu: {sub: "30 %"}, car: "tráfico normal"}
+{{< /animacion >}}
+
 ## 4. Cuotas por espacio de nombres
 
 Para que un proyecto no se quede con todo el clúster:

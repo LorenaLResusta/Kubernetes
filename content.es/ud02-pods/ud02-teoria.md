@@ -202,6 +202,41 @@ stateDiagram-v2
 
 El campo `restartPolicy` del pod decide qué hacer cuando un contenedor termina: `Always` (por defecto: servicios), `OnFailure` o `Never` (tareas).
 
+{{< animacion titulo="La vida de un pod" alto="200" >}}
+nodos:
+  - {id: s1, x: 80, y: 80, t: "Pending", sub: "buscando nodo", w: 120, h: 54, c: 5}
+  - {id: s2, x: 240, y: 80, t: "ContainerCreating", sub: "baja la imagen", w: 150, h: 54, c: 3}
+  - {id: s3, x: 400, y: 80, t: "Running", sub: "en marcha", w: 120, h: 54, c: 2}
+  - {id: s4, x: 560, y: 80, t: "Succeeded", sub: "o Failed", w: 120, h: 54, c: 4}
+  - {id: s5, x: 400, y: 170, t: "CrashLoopBackOff", sub: "se cae y reinicia", w: 170, h: 50, c: 6}
+  - {id: pod, x: 80, y: 20, t: "pod web", forma: etiqueta, c: 1}
+flechas:
+  - {id: f1, de: s1, a: s2}
+  - {id: f2, de: s2, a: s3}
+  - {id: f3, de: s3, a: s4}
+  - {id: f4, de: s3, a: s5}
+pasos:
+  - texto: "`kubectl apply -f pod.yaml`: el pod existe pero aún no tiene nodo. Estado **Pending**."
+    mostrar: [s1, pod]
+    resaltar: [s1]
+  - texto: "El planificador le asigna un nodo y este descarga la imagen: **ContainerCreating**. Si la imagen no existe verás `ErrImagePull`."
+    mostrar: [s2, f1]
+    mover: {pod: [240, 20]}
+    resaltar: [s2]
+  - texto: "El contenedor arranca: **Running**. Ojo: «en marcha» no significa «funcionando bien»."
+    mostrar: [s3, f2]
+    mover: {pod: [400, 20]}
+    resaltar: [s3]
+  - texto: "Si el proceso termina con error una y otra vez, Kubernetes lo reinicia esperando cada vez más: **CrashLoopBackOff**. Mira `kubectl logs --previous`."
+    mostrar: [s5, f4]
+    mover: {pod: [400, 205]}
+    resaltar: [s5]
+  - texto: "Si el proceso acaba (como una tarea), el pod termina en **Succeeded** o **Failed**."
+    mostrar: [s4, f3]
+    mover: {pod: [560, 20]}
+    resaltar: [s4]
+{{< /animacion >}}
+
 ## 6. Pods con varios contenedores
 
 A veces dos procesos tienen que ir **pegados**: uno hace el trabajo principal y otro le ayuda (un *sidecar*). Por ejemplo, un contenedor que escribe la web y nginx que la sirve, compartiendo una carpeta:

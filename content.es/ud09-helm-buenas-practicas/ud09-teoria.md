@@ -274,6 +274,26 @@ En cuanto un pod tiene alguna política de entrada, **todo lo que no esté permi
 > [!NOTE]
 > Las NetworkPolicy las aplica el **complemento de red** del clúster. k3s lo trae activado; en kind hay que instalar Calico o Cilium (en Despliegue usas Calico). Si el complemento no las admite, se crean pero **no hacen nada**.
 
+{{< animacion titulo="NetworkPolicy: solo la web puede hablar con la base de datos" alto="220" >}}
+nodos:
+  - {id: web, x: 100, y: 60, t: "web", sub: "app=web", w: 120, h: 50, c: 1}
+  - {id: otro, x: 100, y: 170, t: "pod comprometido", sub: "app=debug", w: 150, h: 50, c: 6}
+  - {id: pol, x: 330, y: 115, t: "NetworkPolicy", sub: "entrada: solo app=web", w: 180, h: 56, c: 5}
+  - {id: bd, x: 550, y: 115, t: "bd", sub: "app=bd :5432", w: 120, h: 56, c: 2}
+pasos:
+  - texto: "Por defecto, en Kubernetes **todos los pods pueden hablar con todos**. Un pod comprometido llega a la base de datos."
+    mostrar: [web, otro, bd]
+    viaje: [{de: otro, a: bd, t: "5432", c: 6}]
+  - texto: "Creas una NetworkPolicy que selecciona los pods `app=bd` y solo permite entrada desde `app=web`."
+    mostrar: [pol]
+    resaltar: [pol]
+  - texto: "La web sigue conectando sin problemas."
+    viaje: [{de: web, a: bd, t: "SQL", c: 1}]
+  - texto: "El otro pod ya **no pasa**: la conexión se corta. Ojo: el plugin de red del clúster tiene que admitir NetworkPolicy (Calico, Cilium…)."
+    viaje: [{de: otro, a: pol, t: "bloqueado", c: 6}]
+    resaltar: [otro]
+{{< /animacion >}}
+
 ## 6. Otros controladores que conviene conocer
 
 | Objeto | Para |

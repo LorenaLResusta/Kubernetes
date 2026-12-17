@@ -1,0 +1,40 @@
+{{- /*
+  Explicación animada paso a paso (sin librerías). El contenido es YAML:
+  {{< animacion titulo="Fusión rápida" alto="200" >}}
+  nodos:            # x, y = centro en un lienzo de 640 de ancho
+    - {id: c1, x: 80, y: 120, t: "C1", forma: circulo, c: 1}
+    - {id: main, x: 80, y: 50, t: "main", forma: etiqueta, c: 2}
+  flechas:
+    - {id: f1, de: c2, a: c1}
+  pasos:
+    - texto: "Qué pasa en este paso (admite **markdown**)"
+      mostrar: [c1, main]      # aparecen (al principio todo está oculto)
+      ocultar: []              # desaparecen
+      resaltar: [c1]           # brillan solo en este paso
+      mover: {main: [200, 50]} # se desplazan (las flechas los siguen)
+      cambiar: {c1: "C1'"}     # cambia el texto
+      viaje: [{de: c1, a: c2, t: "SYN", c: 3}]  # una ficha viaja de un nodo a otro
+  {{< /animacion >}}
+  Formas: caja (w, h), circulo (r), etiqueta, texto, cilindro, pc. c: 1-6 (colores del tema). sub: segunda línea.
+*/ -}}
+{{- $d := .Inner | transform.Unmarshal -}}
+{{- $page := .Page -}}
+{{- $alto := int (default "220" (.Get "alto")) -}}
+{{- $pasos := slice -}}
+{{- range $d.pasos -}}{{- $pasos = $pasos | append (merge . (dict "texto" ($page.RenderString (default "" .texto)))) -}}{{- end -}}
+{{- $datos := dict "nodos" (default (slice) $d.nodos) "flechas" (default (slice) $d.flechas) "pasos" $pasos -}}
+<figure class="fp-anim" data-alto="{{ $alto }}">
+  <figcaption class="fp-anim-tit"><span class="fp-anim-ico" aria-hidden="true">▶</span> {{ with .Get "titulo" }}{{ . }}{{ else }}Explicación animada{{ end }}</figcaption>
+  <div class="fp-anim-lienzo"><svg viewBox="0 0 640 {{ $alto }}" role="img" aria-label="{{ default "Explicación animada" (.Get "titulo") }}"></svg></div>
+  <div class="fp-anim-texto" aria-live="polite"></div>
+  <div class="fp-anim-ctrl">
+    <button type="button" data-a="ini" title="Volver al principio" aria-label="Volver al principio">⏮</button>
+    <button type="button" data-a="ant" title="Paso anterior" aria-label="Paso anterior">◀</button>
+    <button type="button" data-a="play" class="fp-anim-play" title="Reproducir" aria-label="Reproducir">▶ Reproducir</button>
+    <button type="button" data-a="sig" title="Paso siguiente" aria-label="Paso siguiente">▶</button>
+    <span class="fp-anim-pasos" aria-hidden="true"></span>
+  </div>
+  <details class="fp-anim-todo"><summary>Ver todos los pasos en texto</summary><ol>{{ range $pasos }}<li>{{ .texto }}</li>{{ end }}</ol></details>
+  <script type="application/json">{{ $datos | jsonify | safeJS }}</script>
+</figure>
+{{- if not ($page.Store.Get "fpAnimJS") -}}{{- $page.Store.Set "fpAnimJS" true -}}{{- partial "fp/animacion.html" . -}}{{- end -}}

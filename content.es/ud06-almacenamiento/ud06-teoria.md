@@ -57,6 +57,34 @@ local-path (default)   rancher.io/local-path   Delete          WaitForFirstConsu
 
 k3s trae `local-path`, que crea los volúmenes como carpetas en el disco del nodo (en `/var/lib/rancher/k3s/storage/`). Es la clase **por defecto**: si un PVC no dice otra cosa, usa esta.
 
+{{< animacion titulo="Del PVC al disco: aprovisionamiento dinámico" alto="220" >}}
+nodos:
+  - {id: pod, x: 80, y: 110, t: "pod bd", forma: circulo, r: 32, c: 1, lleno: true}
+  - {id: pvc, x: 240, y: 110, t: "PVC datos", sub: "pido 5 Gi, RWO", w: 140, h: 56, c: 5}
+  - {id: sc, x: 420, y: 40, t: "StorageClass", sub: "local-path", w: 150, h: 50, c: 3}
+  - {id: pv, x: 420, y: 165, t: "PV", sub: "5 Gi", w: 120, h: 50, c: 2}
+  - {id: disk, x: 580, y: 165, t: "Disco", forma: cilindro, w: 90, h: 60, c: 4}
+flechas:
+  - {id: f1, de: pod, a: pvc}
+  - {id: f2, de: pvc, a: sc, discont: true}
+  - {id: f3, de: sc, a: pv, discont: true}
+  - {id: f4, de: pvc, a: pv}
+  - {id: f5, de: pv, a: disk, sin: true}
+pasos:
+  - texto: "El pod no habla de discos: usa un **PVC**, una petición «quiero 5 Gi de lectura y escritura»."
+    mostrar: [pod, pvc, f1]
+  - texto: "El PVC indica una **StorageClass**: la receta para fabricar discos en este clúster."
+    mostrar: [sc, f2]
+    resaltar: [sc]
+  - texto: "La StorageClass crea un **PV** a medida, enlazado con un disco real."
+    mostrar: [pv, disk, f3, f5]
+    resaltar: [pv]
+  - texto: "El PVC queda **Bound** a ese PV. Si el pod se borra y se recrea, vuelve a montar el mismo PVC: los datos siguen."
+    mostrar: [f4]
+    cambiar: {pvc: {sub: "Bound"}}
+    resaltar: [pvc, f4]
+{{< /animacion >}}
+
 ## 3. Pedir un volumen
 
 ```yaml

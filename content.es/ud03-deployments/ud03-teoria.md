@@ -177,6 +177,37 @@ spec:
 > [!IMPORTANT]
 > Para que un *rolling update* no corte de verdad, Kubernetes necesita saber **cuándo un pod nuevo está listo**. Sin sondas (unidad 8) lo da por listo en cuanto arranca el contenedor, aunque la aplicación tarde 20 segundos en responder.
 
+{{< animacion titulo="Rolling update: de v1 a v2 sin cortar el servicio" alto="210" >}}
+nodos:
+  - {id: a1, x: 140, y: 110, t: "v1", forma: circulo, r: 28, c: 1, lleno: true}
+  - {id: a2, x: 260, y: 110, t: "v1", forma: circulo, r: 28, c: 1, lleno: true}
+  - {id: a3, x: 380, y: 110, t: "v1", forma: circulo, r: 28, c: 1, lleno: true}
+  - {id: b1, x: 500, y: 110, t: "v2", forma: circulo, r: 28, c: 2, lleno: true}
+  - {id: b2, x: 140, y: 110, t: "v2", forma: circulo, r: 28, c: 2, lleno: true}
+  - {id: b3, x: 260, y: 110, t: "v2", forma: circulo, r: 28, c: 2, lleno: true}
+  - {id: tx, x: 320, y: 30, t: "", forma: texto, w: 400, h: 20}
+  - {id: svc, x: 320, y: 185, t: "El Service reparte a los pods listos", forma: texto, w: 360, h: 20}
+pasos:
+  - texto: "Tres pods con la versión 1 atienden tráfico."
+    mostrar: [a1, a2, a3, svc, tx]
+    cambiar: {tx: "3 × v1"}
+  - texto: "Cambias la imagen a `:2.0`. Kubernetes crea **un pod v2** sin tocar los v1 (`maxSurge`)."
+    mostrar: [b1]
+    cambiar: {tx: "3 × v1 + 1 × v2 (arrancando)"}
+    resaltar: [b1]
+  - texto: "Cuando el v2 está **listo** (pasa la *readiness probe*), retira un v1. Siempre hay pods atendiendo."
+    ocultar: [a1]
+    mostrar: [b2]
+    cambiar: {tx: "2 × v1 + 2 × v2"}
+    resaltar: [b2]
+  - texto: "Repite hasta terminar: **cero cortes**. Si el v2 no arrancara, se detendría aquí y los v1 seguirían atendiendo. `kubectl rollout undo` vuelve atrás."
+    ocultar: [a2, a3]
+    mostrar: [b3]
+    mover: {b1: [380, 110]}
+    cambiar: {tx: "3 × v2"}
+    resaltar: [b3]
+{{< /animacion >}}
+
 ## 5. Historial y vuelta atrás
 
 ```bash
