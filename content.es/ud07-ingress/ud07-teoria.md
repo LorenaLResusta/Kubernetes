@@ -60,6 +60,31 @@ traefik   LoadBalancer   10.43.88.211   172.19.0.2,172.19.0.3,172.19.0.4   80:31
 > [!NOTE]
 > Un Ingress sin controlador **no hace nada**: el objeto se crea, pero nadie lo lee. En kind o kubeadm el controlador hay que instalarlo (en Despliegue se usa Traefik con Gateway API).
 
+{{< animacion titulo="Un Ingress reparte por nombre y ruta" alto="230" >}}
+nodos:
+  - {id: nav, x: 70, y: 115, t: "Navegador", forma: pc, w: 110, h: 60, c: 4}
+  - {id: ing, x: 260, y: 115, t: "Controlador Ingress", sub: "un solo punto de entrada", w: 180, h: 64, c: 5}
+  - {id: s1, x: 500, y: 45, t: "Service tienda", w: 160, h: 44, c: 1}
+  - {id: s2, x: 500, y: 115, t: "Service api", w: 160, h: 44, c: 2}
+  - {id: s3, x: 500, y: 185, t: "Service blog", w: 160, h: 44, c: 3}
+flechas:
+  - {id: f1, de: ing, a: s1, discont: true}
+  - {id: f2, de: ing, a: s2, discont: true}
+  - {id: f3, de: ing, a: s3, discont: true}
+pasos:
+  - texto: "Varias aplicaciones en el clúster, cada una con su Service. No quieres un puerto o una IP pública por cada una."
+    mostrar: [s1, s2, s3]
+  - texto: "El **controlador Ingress** (por ejemplo, Traefik o NGINX) es la única puerta de entrada HTTP/HTTPS."
+    mostrar: [ing, nav, f1, f2, f3]
+    resaltar: [ing]
+  - texto: "Petición a `tienda.local`: la regla por **nombre** la envía al Service `tienda`."
+    resaltar: [s1, f1]
+    viaje: [{de: nav, a: ing, t: "tienda.local", c: 1, dur: 700}, {de: ing, a: s1, t: "tienda.local", c: 1, tras: 750, dur: 700}]
+  - texto: "Petición a `tienda.local/api`: la regla por **ruta** la envía a `api`. El certificado HTTPS también se gestiona aquí, en un solo sitio."
+    resaltar: [s2, f2]
+    viaje: [{de: nav, a: ing, t: "/api", c: 2, dur: 700}, {de: ing, a: s2, t: "/api", c: 2, tras: 750, dur: 700}]
+{{< /animacion >}}
+
 ## 3. Reglas por nombre
 
 Primero, que tu equipo sepa que esos nombres son tu clúster. Como son nombres inventados, añádelos a `/etc/hosts`:

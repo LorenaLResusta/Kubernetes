@@ -97,6 +97,36 @@ flowchart LR
 
 Por eso en Kubernetes casi todo se escribe en **ficheros YAML** (manifiestos) que se aplican con `kubectl apply -f`. Esos ficheros se guardan en Git y son la documentación viva de lo que hay en el clúster.
 
+{{< animacion titulo="El bucle de control: Kubernetes corrige solo" alto="230" >}}
+nodos:
+  - {id: des, x: 100, y: 60, t: "Estado deseado", sub: "replicas: 3", w: 160, h: 56, c: 5}
+  - {id: ctl, x: 100, y: 170, t: "Controlador", sub: "compara sin parar", w: 160, h: 56, c: 3}
+  - {id: n1, x: 400, y: 115, t: "", w: 380, h: 170, c: 4}
+  - {id: nt, x: 400, y: 45, t: "Estado real (nodos)", forma: texto, w: 200, h: 20}
+  - {id: p1, x: 290, y: 125, t: "web-1", forma: circulo, r: 28, c: 1, lleno: true}
+  - {id: p2, x: 400, y: 125, t: "web-2", forma: circulo, r: 28, c: 1, lleno: true}
+  - {id: p3, x: 510, y: 125, t: "web-3", forma: circulo, r: 28, c: 1, lleno: true}
+  - {id: p4, x: 510, y: 125, t: "web-4", forma: circulo, r: 28, c: 2, lleno: true}
+  - {id: cnt, x: 400, y: 180, t: "3 de 3 en marcha", forma: texto, w: 200, h: 20}
+flechas:
+  - {id: f1, de: des, a: ctl}
+pasos:
+  - texto: "Tú no das órdenes paso a paso: **declaras** lo que quieres. Aquí, tres copias de la web."
+    mostrar: [des, n1, nt]
+  - texto: "El controlador compara lo deseado con lo real y crea los pods que faltan."
+    mostrar: [ctl, f1, p1, p2, p3, cnt]
+    viaje: [{de: ctl, a: p1, t: "crea", c: 3}, {de: ctl, a: p2, t: "crea", c: 3}, {de: ctl, a: p3, t: "crea", c: 3}]
+  - texto: "Un nodo falla y `web-3` desaparece. Ahora hay **2 de 3**: el estado real ya no coincide."
+    ocultar: [p3]
+    cambiar: {cnt: "2 de 3 en marcha"}
+    resaltar: [cnt]
+  - texto: "El controlador lo detecta en segundos y crea un pod nuevo. **Nadie ha tenido que hacer nada.** Esto es la autorreparación."
+    mostrar: [p4]
+    cambiar: {cnt: "3 de 3 en marcha"}
+    resaltar: [p4]
+    viaje: [{de: ctl, a: p4, t: "crea", c: 3}]
+{{< /animacion >}}
+
 ## 5. Tu clúster
 
 Si aún no lo has hecho, sigue [Preparar el entorno](/guia/entorno/) y crea el clúster del curso:

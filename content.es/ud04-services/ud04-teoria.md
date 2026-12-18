@@ -101,6 +101,34 @@ flowchart LR
 | `targetPort` | El del contenedor (puede ser un número o el **nombre** del puerto del contenedor) | 8080 o `http` |
 | `nodePort` | Solo en NodePort/LoadBalancer: el puerto abierto en todos los nodos (30000–32767) | 30080 |
 
+{{< animacion titulo="Un Service da una dirección fija a pods que cambian" alto="230" >}}
+nodos:
+  - {id: cli, x: 70, y: 115, t: "Cliente", sub: "web:80", forma: pc, w: 110, h: 60, c: 4}
+  - {id: svc, x: 250, y: 115, t: "Service web", sub: "selector app=web", w: 160, h: 60, c: 5}
+  - {id: p1, x: 470, y: 45, t: "10.1.0.4", sub: "app=web", w: 120, h: 46, c: 1}
+  - {id: p2, x: 470, y: 115, t: "10.1.0.7", sub: "app=web", w: 120, h: 46, c: 1}
+  - {id: p3, x: 470, y: 185, t: "10.1.0.9", sub: "app=web", w: 120, h: 46, c: 1}
+  - {id: p4, x: 600, y: 185, t: "10.1.0.12", sub: "app=web", w: 70, h: 46, c: 2}
+flechas:
+  - {id: f1, de: svc, a: p1, discont: true}
+  - {id: f2, de: svc, a: p2, discont: true}
+  - {id: f3, de: svc, a: p3, discont: true}
+  - {id: f4, de: svc, a: p4, discont: true}
+pasos:
+  - texto: "Tres pods con la etiqueta `app=web`. Cada uno tiene su IP, y **cambia** cada vez que se recrea."
+    mostrar: [p1, p2, p3]
+  - texto: "El Service tiene una **IP y un nombre fijos** (`web`) y apunta a todos los pods cuyo selector coincide."
+    mostrar: [svc, f1, f2, f3]
+    resaltar: [svc]
+  - texto: "Cada petición que llega al Service se **reparte** entre los pods."
+    mostrar: [cli]
+    viaje: [{de: cli, a: svc, t: "1", c: 3, dur: 600}, {de: svc, a: p1, t: "1", c: 3, tras: 650, dur: 600}, {de: cli, a: svc, t: "2", c: 2, tras: 1300, dur: 600}, {de: svc, a: p3, t: "2", c: 2, tras: 1950, dur: 600}]
+  - texto: "Si un pod muere y se crea otro con IP nueva, el Service lo añade solo. **El cliente no se entera.**"
+    ocultar: [p3, f3]
+    mostrar: [p4, f4]
+    resaltar: [p4]
+{{< /animacion >}}
+
 ## 3. Tipos de Service
 
 | Tipo | Accesible desde | Para qué | Equivalente en Docker |

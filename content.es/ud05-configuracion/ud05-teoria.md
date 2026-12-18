@@ -142,6 +142,30 @@ Cada clave se convierte en un fichero dentro de la carpeta montada:
 > [!WARNING]
 > Montar en una carpeta **tapa** todo lo que había en ella en la imagen. Para poner un solo fichero sin tapar la carpeta, usa `subPath: default.conf` con `mountPath: /etc/nginx/conf.d/default.conf`… pero entonces no se actualiza al cambiar el ConfigMap (sección 5).
 
+{{< animacion titulo="Una imagen, varios entornos: la configuración va aparte" alto="220" >}}
+nodos:
+  - {id: img, x: 90, y: 110, t: "Imagen web:1.4", sub: "la misma siempre", w: 150, h: 60, c: 4}
+  - {id: cmd, x: 320, y: 50, t: "ConfigMap (desarrollo)", sub: "LOG=debug", w: 190, h: 50, c: 3}
+  - {id: cmp, x: 320, y: 175, t: "ConfigMap (producción)", sub: "LOG=warn", w: 190, h: 50, c: 6}
+  - {id: pd, x: 550, y: 50, t: "pod en dev", sub: "LOG=debug", w: 140, h: 50, c: 1}
+  - {id: pp, x: 550, y: 175, t: "pod en prod", sub: "LOG=warn", w: 140, h: 50, c: 1}
+flechas:
+  - {id: f1, de: img, a: pd}
+  - {id: f2, de: img, a: pp}
+  - {id: f3, de: cmd, a: pd}
+  - {id: f4, de: cmp, a: pp}
+pasos:
+  - texto: "Si la configuración va **dentro** de la imagen, necesitas una imagen distinta para cada entorno. Mal asunto."
+    mostrar: [img]
+  - texto: "Con un **ConfigMap** por espacio de nombres, la configuración vive fuera, como objeto de Kubernetes."
+    mostrar: [cmd, cmp]
+  - texto: "Al arrancar, cada pod recibe sus valores como **variables de entorno** o como ficheros montados."
+    mostrar: [pd, pp, f1, f2, f3, f4]
+    viaje: [{de: cmd, a: pd, t: "LOG", c: 3}, {de: cmp, a: pp, t: "LOG", c: 6}]
+  - texto: "Misma imagen, comportamiento distinto. Para contraseñas se usa un **Secret**, que funciona igual pero con más control de acceso."
+    resaltar: [img]
+{{< /animacion >}}
+
 ## 4. Secret
 
 Igual que un ConfigMap, pero para datos sensibles:
