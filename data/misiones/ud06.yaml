@@ -1,0 +1,59 @@
+quiz:
+- q: "¿Cuánto vive un `emptyDir`?"
+  o: ["Lo que viva el pod", "Para siempre", "Lo que viva el nodo", "Un día"]
+  e: "Sirve para compartir ficheros temporales entre contenedores."
+  ref: "1-el-problema"
+- q: "¿Por qué se evita `hostPath`?"
+  o: ["Si el pod cambia de nodo, no encuentra sus datos", "Es de pago", "Solo admite texto", "Necesita Internet"]
+  e: "Además es un riesgo de seguridad."
+  ref: "1-el-problema"
+- q: "¿Qué hace una StorageClass?"
+  o: ["Crea volúmenes bajo demanda", "Guarda contraseñas", "Copia la base de datos", "Reparte tráfico"]
+  e: "Tú solo pides con un PVC."
+  ref: "2-pv-pvc-y-storageclass"
+- q: "¿Qué significa `ReadWriteOnce`?"
+  o: ["Lectura y escritura desde un solo nodo a la vez", "Se escribe una vez", "Solo lectura", "Un único fichero"]
+  e: "Es el modo más común."
+  ref: "4-modos-de-acceso"
+- q: "Borras un Deployment que usaba un PVC. ¿Qué pasa con los datos?"
+  o: ["Siguen en el PVC", "Se borran", "Pasan a la imagen", "Se copian a etcd"]
+  e: "Se pierden al borrar el PVC, si la política es `Delete`."
+  ref: "5-cuándo-se-pierden-los-datos"
+- q: "En un StatefulSet, ¿qué volumen monta el nuevo `db-0`?"
+  o: ["El mismo que tenía el anterior `db-0`", "Uno vacío", "El de `db-1`", "Ninguno"]
+  e: "Cada réplica conserva su propio disco."
+  ref: "6-statefulset-para-bases-de-datos"
+- q: "Alguien borra una tabla por error. ¿Qué te salva?"
+  o: ["Una copia lógica anterior", "El volumen persistente", "Tener tres réplicas", "Reiniciar el pod"]
+  e: "El disco guarda fielmente la tabla ya borrada."
+  ref: "7-copias-de-seguridad"
+parejas:
+- ["PV", "Disco concreto del clúster"]
+- ["PVC", "Petición de disco de una aplicación"]
+- ["`Retain`", "Conserva los datos al borrar el PVC"]
+- ["`Bound`", "El PVC ya tiene su volumen"]
+- ["`volumeClaimTemplates`", "Un PVC por réplica"]
+- ["`ReadWriteMany`", "Escritura desde muchos nodos"]
+caza:
+  titulo: "StatefulSet de una base de datos, con tres errores"
+  lineas:
+  - ["apiVersion: apps/v1"]
+  - ["kind: StatefulSet"]
+  - ["metadata: {name: db, namespace: foguera}"]
+  - ["spec:"]
+  - ["  serviceName: db"]
+  - ["  replicas: 3   # para tener replicación", "Serían tres bases de datos independientes. La replicación se configura aparte."]
+  - ["  selector: {matchLabels: {app: foguera, capa: datos}}"]
+  - ["  template:"]
+  - ["    metadata: {labels: {app: foguera, capa: datos}}"]
+  - ["    spec:"]
+  - ["      containers:"]
+  - ["        - name: mariadb"]
+  - ["          image: mariadb:11.8"]
+  - ["          volumeMounts:"]
+  - ["            - {name: dades, mountPath: /datos}", "MariaDB guarda en /var/lib/mysql. Así los datos no llegarían al volumen."]
+  - ["  volumeClaimTemplates:"]
+  - ["    - metadata: {name: disco}", "El nombre debe coincidir con el de volumeMounts: dades."]
+  - ["      spec:"]
+  - ["        accessModes: [ReadWriteOnce]"]
+  - ["        resources: {requests: {storage: 1Gi}}"]

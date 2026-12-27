@@ -129,6 +129,9 @@ pasos:
     resaltar: [p4]
 {{< /animacion >}}
 
+> [!TIP]
+> **Sigue la cadena.** Nombre del Service, selector, etiquetas del pod, `targetPort`, puerto de la aplicación. Comprueba cada eslabón en ese orden y encontrarás el que falla.
+
 ## 3. Tipos de Service
 
 | Tipo | Accesible desde | Para qué | Equivalente en Docker |
@@ -283,3 +286,6 @@ spec:
 
 > [!NOTE]
 > **En el curso de especialización.** [Despliegue · UD04 · 2. El modelo de red de Kubernetes](https://lorenalresusta.github.io/Despliegue-Contenedores/ud04-redes-almacenamiento/ud04-teoria/#2-el-modelo-de-red-de-kubernetes) y [3. Services](https://lorenalresusta.github.io/Despliegue-Contenedores/ud04-redes-almacenamiento/ud04-teoria/#3-services); práctica [4.4 · Services y LoadBalancer con MetalLB](https://lorenalresusta.github.io/Despliegue-Contenedores/ud04-redes-almacenamiento/ud04-practicas/#práctica-44--services-y-loadbalancer-con-metallb).
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud04-services/ud04-juego/): quiz, parejas y caza de errores.

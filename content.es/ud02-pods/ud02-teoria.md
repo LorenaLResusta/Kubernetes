@@ -237,6 +237,9 @@ pasos:
     resaltar: [s4]
 {{< /animacion >}}
 
+> [!TIP]
+> **`logs` o `describe`.** Si el contenedor llegó a arrancar, empieza por `logs`. Si no llegó, no habrá registros: ve a `describe` y lee los eventos.
+
 ## 6. Pods con varios contenedores
 
 A veces dos procesos tienen que ir **pegados**: uno hace el trabajo principal y otro le ayuda (un *sidecar*). Por ejemplo, un contenedor que escribe la web y nginx que la sirve, compartiendo una carpeta:
@@ -360,3 +363,6 @@ En el curso de Docker construiste `foguera-web:1.0`. Esa imagen está en **tu** 
 
 > [!NOTE]
 > **En el curso de especialización.** [Despliegue · UD03 · 4. El modelo declarativo: objetos y YAML](https://lorenalresusta.github.io/Despliegue-Contenedores/ud03-kubernetes/ud03-teoria/#4-el-modelo-declarativo-objetos-y-yaml) y [5. Pods](https://lorenalresusta.github.io/Despliegue-Contenedores/ud03-kubernetes/ud03-teoria/#5-pods); práctica [3.2 · Pods y manifiestos YAML](https://lorenalresusta.github.io/Despliegue-Contenedores/ud03-kubernetes/ud03-practicas/#práctica-32--pods-y-manifiestos-yaml).
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud02-pods/ud02-juego/): quiz, parejas y caza de errores.

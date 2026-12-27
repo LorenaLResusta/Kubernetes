@@ -1,0 +1,61 @@
+quiz:
+- q: "¿Qué objeto escribes tú para tener tres copias de una web?"
+  o: ["Un Deployment", "Tres pods", "Un ReplicaSet", "Un nodo"]
+  e: "El Deployment crea el ReplicaSet, y este crea los pods."
+  ref: "1-tres-objetos-encadenados"
+- q: "¿Qué hay dentro de `template`?"
+  o: ["La plantilla de los pods", "El historial", "La lista de nodos", "Las contraseñas"]
+  e: "Es un pod completo, con su `metadata` y su `spec`."
+  ref: "2-el-manifiesto"
+- q: "¿Qué indica la columna `UP-TO-DATE`?"
+  o: ["Los pods que ya tienen la última versión de la plantilla", "Los pods que reciben tráfico", "La fecha del cambio", "Los nodos actualizados"]
+  e: "Va subiendo durante una actualización."
+  ref: "2-el-manifiesto"
+- q: "¿Para qué se guarda el ReplicaSet viejo con 0 réplicas?"
+  o: ["Para poder volver atrás", "Por error", "Para repartir carga", "Para guardar datos"]
+  e: "`rollout undo` lo vuelve a llenar."
+  ref: "4-actualizar-sin-cortar-rolling-update"
+- q: "¿Qué permite `maxSurge: 1`?"
+  o: ["Que haya un pod de más durante el cambio", "Que falte un pod", "Un solo reinicio", "Una sola réplica"]
+  e: "`maxUnavailable` controla cuántos pueden faltar."
+  ref: "4-actualizar-sin-cortar-rolling-update"
+- q: "Has usado `rollout undo`. ¿Qué te queda por hacer?"
+  o: ["Corregir el fichero YAML", "Nada", "Borrar el Deployment", "Reiniciar los nodos"]
+  e: "Si no, el próximo `apply` volverá a poner la versión que falla."
+  ref: "5-historial-y-vuelta-atrás"
+- q: "Publicas una imagen que no existe, con `maxUnavailable: 0`. ¿Qué ven los usuarios?"
+  o: ["La versión anterior, que sigue funcionando", "Un error", "Una página en blanco", "La mitad de la web"]
+  e: "No se quita ningún pod viejo hasta que el nuevo esté listo."
+  ref: "6-qué-pasa-si-la-versión-nueva-no-arranca"
+parejas:
+- ["ReplicaSet", "Mantiene N pods iguales"]
+- ["`rollout status`", "Sigue la actualización"]
+- ["`rollout history`", "Lista las revisiones"]
+- ["`rollout restart`", "Recrea los pods sin cambiar nada"]
+- ["`Recreate`", "Borra los viejos antes de crear los nuevos"]
+- ["`selector`", "Indica qué pods son suyos"]
+caza:
+  titulo: "Manifiesto de un Deployment, con tres errores"
+  lineas:
+  - ["apiVersion: v1", "Los Deployments están en apps/v1."]
+  - ["kind: Deployment"]
+  - ["metadata:"]
+  - ["  name: web"]
+  - ["spec:"]
+  - ["  replicas: 3"]
+  - ["  selector:"]
+  - ["    matchLabels:"]
+  - ["      app: foguera"]
+  - ["  strategy:"]
+  - ["    type: RollingUpdate"]
+  - ["    rollingUpdate:"]
+  - ["      maxSurge: 1"]
+  - ["      maxUnavailable: 3", "Con 3 réplicas podrían faltar todas a la vez. Para no cortar, 0."]
+  - ["  template:"]
+  - ["    metadata:"]
+  - ["      labels:"]
+  - ["        app: web", "No coincide con el selector, que busca app: foguera. El clúster lo rechaza."]
+  - ["    spec:"]
+  - ["      containers:"]
+  - ["        - name: web"]
+  - ["          image: nginx:1.31-alpine"]

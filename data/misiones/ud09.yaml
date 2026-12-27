@@ -1,0 +1,47 @@
+quiz:
+- q: "¿Qué es un chart de Helm?"
+  o: ["Un paquete de plantillas con valores por defecto", "Un gráfico de consumo", "Un nodo", "Un permiso"]
+  e: "Al instalarlo se crea una release."
+  ref: "1-helm-el-gestor-de-paquetes-de-kubernetes"
+- q: "Un `helm upgrade` ha salido mal. ¿Cómo vuelves a la revisión 1?"
+  o: ["`helm rollback demo 1`", "`helm uninstall demo`", "`helm template demo`", "`helm create demo`"]
+  e: "`helm history` te enseña las revisiones."
+  ref: "1-helm-el-gestor-de-paquetes-de-kubernetes"
+- q: "¿En qué se basa Kustomize?"
+  o: ["En manifiestos normales con parches por entorno", "En plantillas con huecos", "En imágenes", "En un repositorio de paquetes"]
+  e: "Viene dentro de `kubectl`, con `apply -k`."
+  ref: "2-kustomize-lo-mismo-sin-plantillas"
+- q: "Activas `readOnlyRootFilesystem` y la aplicación necesita `/tmp`. ¿Qué haces?"
+  o: ["Montar un `emptyDir` en `/tmp`", "Quitar la opción", "Ejecutarla como root", "Dar más memoria"]
+  e: "Se abre solo la ruta que hace falta."
+  ref: "3-contexto-de-seguridad"
+- q: "¿Qué une un Role con una persona?"
+  o: ["Un RoleBinding", "Un ServiceAccount", "Un Secret", "Una etiqueta"]
+  e: "El Role define permisos; el RoleBinding dice quién los tiene."
+  ref: "4-rbac-quién-puede-hacer-qué"
+- q: "Pones una NetworkPolicy de entrada a la base de datos que solo admite la web. ¿Qué pasa con el resto?"
+  o: ["Queda bloqueado", "Sigue entrando", "Se avisa y pasa", "Va más lento"]
+  e: "Con una política de entrada, lo que no se permite se bloquea."
+  ref: "5-networkpolicy-cortafuegos-entre-pods"
+- q: "Necesitas un agente de registros en cada nodo. ¿Qué usas?"
+  o: ["Un DaemonSet", "Un Deployment", "Un CronJob", "Un StatefulSet"]
+  e: "Pone un pod en cada nodo."
+  ref: "6-otros-controladores-que-conviene-conocer"
+parejas:
+- ["Release", "Instalación concreta de un chart"]
+- ["`values.yaml`", "Opciones del chart"]
+- ["«Overlay»", "Parches para un entorno"]
+- ["`restricted`", "Nivel de seguridad más exigente"]
+- ["ServiceAccount", "Identidad de un programa"]
+- ["`kubectl auth can-i`", "Comprueba un permiso"]
+caza:
+  titulo: "Lista de revisión antes de producción, con tres errores"
+  lineas:
+  - ["1. Todos los manifiestos están en Git, también los Secrets.", "Los Secrets no, salvo cifrados con una herramienta como Sealed Secrets o SOPS."]
+  - ["2. Las imágenes tienen la versión fijada."]
+  - ["3. La versión de cada chart está fijada."]
+  - ["4. Los contenedores no se ejecutan como root."]
+  - ["5. El equipo de la web tiene cluster-admin para no perder tiempo.", "Permisos mínimos: un Role con lo que necesita, en su espacio de nombres."]
+  - ["6. La base de datos solo es accesible por ClusterIP."]
+  - ["7. Como la base de datos es ClusterIP, no hace falta NetworkPolicy.", "Sin políticas, cualquier pod del clúster puede conectarse a ella."]
+  - ["8. Las copias se guardan fuera del clúster y se prueban."]

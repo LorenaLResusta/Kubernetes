@@ -1,0 +1,51 @@
+quiz:
+- q: "¿Qué comparten los contenedores de un mismo pod?"
+  o: ["La dirección IP", "La imagen", "El sistema de ficheros entero", "El nombre"]
+  e: "También pueden compartir volúmenes y van siempre al mismo nodo."
+  ref: "1-qué-es-un-pod"
+- q: "¿Qué campo dice de qué tipo es un objeto?"
+  o: ["`kind`", "`metadata`", "`spec`", "`apiVersion`"]
+  e: "Por ejemplo, `Pod` o `Deployment`."
+  ref: "2-anatomía-de-un-manifiesto"
+- q: "En `kubectl get pods` ves `READY 1/2`. ¿Qué significa?"
+  o: ["Hay un contenedor listo de los dos del pod", "Hay un pod de dos", "Se ha reiniciado una vez", "Falta un nodo"]
+  e: "La segunda cifra es el total de contenedores del pod."
+  ref: "3-crear-y-mirar-un-pod"
+- q: "¿Para qué sirve `--` en `kubectl exec web -- ls`?"
+  o: ["Separa las opciones de kubectl de la orden de dentro", "Es un comentario", "Borra el pod", "Hace la orden en segundo plano"]
+  e: "Lo que va detrás se ejecuta en el contenedor."
+  ref: "3-crear-y-mirar-un-pod"
+- q: "Un pod lleva rato en `Pending`. ¿Qué te dice eso?"
+  o: ["Todavía no tiene nodo asignado", "Su aplicación ha fallado", "Ha terminado bien", "Se ha quedado sin red"]
+  e: "Mira los eventos con `describe`: puede faltar memoria."
+  ref: "5-estados-y-ciclo-de-vida"
+- q: "Creas un pod suelto y se cae su nodo. ¿Qué pasa?"
+  o: ["Se pierde: nadie lo vigila", "Pasa a otro nodo", "Se repite", "Queda pausado"]
+  e: "Para eso están los Deployments."
+  ref: "7-por-qué-casi-nunca-se-crean-pods-sueltos"
+- q: "Tu imagen solo está en el Docker de tu equipo. ¿Cómo llega al clúster de k3d?"
+  o: ["Con `k3d image import`", "Sola", "Con `kubectl logs`", "Reiniciando el pod"]
+  e: "En un clúster real se sube a un registro."
+  ref: "8-tus-propias-imágenes"
+parejas:
+- ["`metadata`", "Nombre, espacio y etiquetas"]
+- ["`spec`", "El estado deseado"]
+- ["`logs --previous`", "Registros del intento anterior"]
+- ["`-c`", "Elige un contenedor del pod"]
+- ["`ImagePullBackOff`", "No puede descargar la imagen"]
+- ["«Sidecar»", "Contenedor que ayuda al principal"]
+caza:
+  titulo: "Manifiesto de un pod web, con tres errores"
+  lineas:
+  - ["apiVersion: v1"]
+  - ["kind: pod", "Los tipos distinguen mayúsculas: Pod."]
+  - ["metadata:"]
+  - ["  name: web"]
+  - ["  labels:"]
+  - ["    app: foguera"]
+  - ["spec:"]
+  - ["  containers:"]
+  - ["    - name: nginx"]
+  - ["      image: nginx", "Sin etiqueta se usa latest. Fija la versión: nginx:1.31-alpine."]
+  - ["      port:", "El campo es ports. Lo confirma kubectl explain pod.spec.containers."]
+  - ["        - containerPort: 80"]

@@ -127,6 +127,9 @@ pasos:
     viaje: [{de: ctl, a: p4, t: "crea", c: 3}]
 {{< /animacion >}}
 
+> [!TIP]
+> **Cambia el verbo.** En lugar de «arranca otra copia», di «quiero tres copias». Si tu frase describe un resultado, ya piensas en estado deseado.
+
 ## 5. Tu clúster
 
 Si aún no lo has hecho, sigue [Preparar el entorno](/guia/entorno/) y crea el clúster del curso:
@@ -312,3 +315,6 @@ DESCRIPTION:
 
 > [!NOTE]
 > **En el curso de especialización.** [Despliegue · UD03 · 1. Por qué orquestar](https://lorenalresusta.github.io/Despliegue-Contenedores/ud03-kubernetes/ud03-teoria/#1-por-qué-orquestar), [2. Arquitectura de un clúster](https://lorenalresusta.github.io/Despliegue-Contenedores/ud03-kubernetes/ud03-teoria/#2-arquitectura-de-un-clúster) y [3. Formas de instalar Kubernetes](https://lorenalresusta.github.io/Despliegue-Contenedores/ud03-kubernetes/ud03-teoria/#3-formas-de-instalar-kubernetes). Allí se usa **kind** en lugar de k3d: las órdenes `kubectl` son idénticas.
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud01-que-es-kubernetes/ud01-juego/): quiz, parejas y caza de errores.

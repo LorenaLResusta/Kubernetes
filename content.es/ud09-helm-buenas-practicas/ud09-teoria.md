@@ -249,6 +249,9 @@ kubectl auth can-i delete pods -n foguera --as ana     # no
 > [!IMPORTANT]
 > En k3d eres **administradora o administrador del clúster** (`cluster-admin`): puedes hacerlo todo. En un clúster compartido real nunca será así. Acostúmbrate a pensar qué permisos mínimos necesita cada persona y cada aplicación.
 
+> [!TIP]
+> **Comprueba también el «no».** Con `kubectl auth can-i` verifica lo que debe poder hacer cada persona y lo que no. Un permiso de más no da ningún error: solo se ve si lo buscas.
+
 ## 5. NetworkPolicy: cortafuegos entre pods
 
 Por defecto, **todos los pods pueden hablar con todos**, en cualquier espacio de nombres. Una NetworkPolicy lo restringe. Por ejemplo, que a la base de datos **solo** llegue la web:
@@ -372,3 +375,6 @@ kubectl run tmp --rm -it --image=nicolaka/netshoot -- bash          # caja de he
 
 > [!NOTE]
 > **En el curso de especialización.** [Despliegue · UD03 · 11. Empaquetado: Helm y Kustomize](https://lorenalresusta.github.io/Despliegue-Contenedores/ud03-kubernetes/ud03-teoria/#11-empaquetado-helm-y-kustomize); [UD05 · 3. Endurecimiento](https://lorenalresusta.github.io/Despliegue-Contenedores/ud05-seguridad-monitorizacion/ud05-teoria/#3-endurecimiento-de-contenedores), [4. RBAC](https://lorenalresusta.github.io/Despliegue-Contenedores/ud05-seguridad-monitorizacion/ud05-teoria/#4-control-de-acceso-autenticación-y-rbac), [5. Políticas de admisión](https://lorenalresusta.github.io/Despliegue-Contenedores/ud05-seguridad-monitorizacion/ud05-teoria/#5-políticas-de-admisión-y-cuotas) y [6. Políticas de red](https://lorenalresusta.github.io/Despliegue-Contenedores/ud05-seguridad-monitorizacion/ud05-teoria/#6-políticas-de-red). En Mantenimiento, para dar de baja una aplicación sin dejar restos: [UD05 · Terminación](https://lorenalresusta.github.io/Mantenimiento-Contenedores/ud05-terminacion/ud05-teoria/).
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud09-helm-buenas-practicas/ud09-juego/): quiz, parejas y caza de errores.

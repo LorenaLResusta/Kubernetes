@@ -81,6 +81,9 @@ flowchart LR
 > [!IMPORTANT]
 > La `readinessProbe` es lo que hace que un *rolling update* no corte (unidad 3): un pod nuevo no recibe tráfico ni cuenta como disponible hasta que la sonda acierta.
 
+> [!TIP]
+> **Una pregunta para elegir la sonda:** «si falla, ¿lo arregla un reinicio?». Si la respuesta es sí, sonda de vida. Si es no, sonda de disponibilidad.
+
 ## 2. Peticiones y límites
 
 ```yaml
@@ -328,3 +331,6 @@ kubectl logs -n foguera job/copia-ahora
 
 > [!NOTE]
 > **En el curso de especialización.** [Despliegue · UD03 · 8. Salud y recursos](https://lorenalresusta.github.io/Despliegue-Contenedores/ud03-kubernetes/ud03-teoria/#8-salud-y-recursos), [10. Escalado](https://lorenalresusta.github.io/Despliegue-Contenedores/ud03-kubernetes/ud03-teoria/#10-escalado) y [UD05 · 5. Políticas de admisión y cuotas](https://lorenalresusta.github.io/Despliegue-Contenedores/ud05-seguridad-monitorizacion/ud05-teoria/#5-políticas-de-admisión-y-cuotas). En Mantenimiento: [UD01 · Monitorización y alarmas](https://lorenalresusta.github.io/Mantenimiento-Contenedores/ud01-monitorizacion-alarmas/ud01-teoria/), [UD03 · 5. Fallos y reinicios de la aplicación](https://lorenalresusta.github.io/Mantenimiento-Contenedores/ud03-extraccion-datos/ud03-teoria/#5-fallos-y-reinicios-de-la-aplicación) y [UD04 · 3. Programar y verificar las copias](https://lorenalresusta.github.io/Mantenimiento-Contenedores/ud04-backup-actualizaciones/ud04-teoria/#3-programar-y-verificar-las-copias).
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud08-salud-recursos/ud08-juego/): quiz, parejas y caza de errores.

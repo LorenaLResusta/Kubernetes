@@ -248,6 +248,9 @@ kubectl rollout pause deployment web     # pausa un despliegue a medias
 kubectl rollout resume deployment web
 ```
 
+> [!TIP]
+> **Ensaya la vuelta atrás.** Haz un `rollout undo` en clase, con calma y con el cronómetro. El día que falle de verdad sabrás cuánto se tarda.
+
 ## 6. ¿Qué pasa si la versión nueva no arranca?
 
 Supón que te equivocas en la etiqueta de la imagen (`foguera-web:1.2` no existe):
@@ -311,3 +314,6 @@ Con `maxUnavailable: 0`, el Deployment **no quita ningún pod viejo** hasta que 
 
 > [!NOTE]
 > **En el curso de especialización.** [Despliegue · UD03 · 6. Controladores de cargas de trabajo](https://lorenalresusta.github.io/Despliegue-Contenedores/ud03-kubernetes/ud03-teoria/#6-controladores-de-cargas-de-trabajo) y [9. Actualizaciones y vuelta atrás](https://lorenalresusta.github.io/Despliegue-Contenedores/ud03-kubernetes/ud03-teoria/#9-actualizaciones-y-vuelta-atrás); prácticas [3.3](https://lorenalresusta.github.io/Despliegue-Contenedores/ud03-kubernetes/ud03-practicas/#práctica-33--replicasets-deployments-y-autocuración) y [3.4](https://lorenalresusta.github.io/Despliegue-Contenedores/ud03-kubernetes/ud03-practicas/#práctica-34--actualización-progresiva-y-vuelta-atrás). En Mantenimiento: [UD04 · 8. Actualizar sin perder datos](https://lorenalresusta.github.io/Mantenimiento-Contenedores/ud04-backup-actualizaciones/ud04-teoria/#8-actualizar-sin-perder-datos).
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud03-deployments/ud03-juego/): quiz, parejas y caza de errores.
