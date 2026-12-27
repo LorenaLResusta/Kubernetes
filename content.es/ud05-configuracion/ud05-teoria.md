@@ -229,6 +229,9 @@ Lo que sí hace que un Secret sea más seguro que un ConfigMap:
 
 En este curso: crea los Secrets con `kubectl create secret` (o un fichero que esté en `.gitignore`) y **no los subas a Git**.
 
+> [!TIP]
+> **Haz la prueba.** Crea un Secret de mentira y descodifícalo con `base64 -d`. Cuando ves lo poco que cuesta, ya no se te olvida que no está cifrado.
+
 ## 5. ¿Qué pasa si cambio la configuración?
 
 | Cómo se usa | ¿Se entera el pod en marcha? |
@@ -287,3 +290,6 @@ Y si una configuración **no debe cambiar nunca** en caliente, márcala como `im
 
 > [!NOTE]
 > **En el curso de especialización.** [Despliegue · UD03 · 7. Configuración: ConfigMaps y Secrets](https://lorenalresusta.github.io/Despliegue-Contenedores/ud03-kubernetes/ud03-teoria/#7-configuración-configmaps-y-secrets) y [UD05 · 7. Gestión de secretos](https://lorenalresusta.github.io/Despliegue-Contenedores/ud05-seguridad-monitorizacion/ud05-teoria/#7-gestión-de-secretos); práctica [3.5 · Configuración, secretos, sondas y recursos](https://lorenalresusta.github.io/Despliegue-Contenedores/ud03-kubernetes/ud03-practicas/#práctica-35--configuración-secretos-sondas-y-recursos).
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud05-configuracion/ud05-juego/): quiz, parejas y caza de errores.

@@ -1,0 +1,48 @@
+quiz:
+- q: "¿Dónde se crea un objeto si no indicas espacio de nombres?"
+  o: ["En `default`", "En `kube-system`", "En todos", "En ninguno"]
+  e: "Salvo que hayas cambiado el del contexto actual."
+  ref: "1-espacios-de-nombres"
+- q: "La misma aplicación va a pruebas y a producción. ¿Qué debe cambiar?"
+  o: ["La configuración, no la imagen", "La imagen", "El código", "El Dockerfile"]
+  e: "Por eso la configuración va fuera de la imagen."
+  ref: "2-el-problema-configuración-dentro-de-la-imagen"
+- q: "¿Qué hace `envFrom` con un ConfigMap?"
+  o: ["Convierte todas sus claves en variables", "Lo monta como carpeta", "Lo cifra", "Lo copia a Git"]
+  e: "Para una sola clave se usa `env` con `valueFrom`."
+  ref: "3-configmap"
+- q: "Montas un ConfigMap en una carpeta que ya tenía ficheros. ¿Qué pasa con ellos?"
+  o: ["Quedan tapados", "Se mezclan", "Se borran de la imagen", "Se copian al ConfigMap"]
+  e: "Con `subPath` puedes poner un solo fichero."
+  ref: "3-configmap"
+- q: "¿Para qué sirve `stringData` en un Secret?"
+  o: ["Para escribir el valor sin codificarlo tú", "Para cifrarlo", "Para que caduque", "Para subirlo a Git"]
+  e: "Kubernetes lo pasa a base64 al guardarlo."
+  ref: "4-secret"
+- q: "¿Por qué suele ser mejor montar un Secret como fichero que como variable?"
+  o: ["Las variables acaban en registros y herramientas de depuración", "Ocupa menos", "Es más rápido", "Las variables no admiten texto"]
+  e: "Menos sitios donde pueda filtrarse."
+  ref: "4-secret"
+- q: "Cambias un ConfigMap montado como carpeta, sin `subPath`. ¿Qué ocurre?"
+  o: ["El fichero se actualiza en más o menos un minuto", "No cambia nunca", "El pod se borra", "Hay que rehacer la imagen"]
+  e: "Aun así, la aplicación tiene que volver a leerlo."
+  ref: "5-qué-pasa-si-cambio-la-configuración"
+parejas:
+- ["ConfigMap", "Configuración que no es sensible"]
+- ["Secret", "Datos sensibles, codificados en base64"]
+- ["`-n`", "Elige el espacio de nombres"]
+- ["`immutable: true`", "Impide cambiar la configuración"]
+- ["`secretRef`", "Carga un Secret entero como variables"]
+- ["Sealed Secrets", "Permite guardar en Git secretos cifrados"]
+caza:
+  titulo: "Normas de configuración del equipo, con tres errores"
+  lineas:
+  - ["1. Cada proyecto tiene su espacio de nombres."]
+  - ["2. La configuración normal va en un ConfigMap."]
+  - ["3. El Secret se sube a Git, porque base64 lo protege.", "base64 no cifra: cualquiera lo descodifica."]
+  - ["4. El Secret se crea en el espacio de nombres del pod."]
+  - ["5. Tras cambiar una variable, kubectl rollout restart."]
+  - ["6. Para no liarse, se crea todo en kube-system.", "Ahí están las piezas del clúster. No se toca."]
+  - ["7. Para probar otra base de datos, se cambia el ConfigMap."]
+  - ["8. Para hacer limpieza, kubectl delete namespace, que solo quita la configuración.", "Borra todo lo que hay dentro, y puede llevarse los datos."]
+  - ["9. En lo que no debe cambiar, immutable: true."]

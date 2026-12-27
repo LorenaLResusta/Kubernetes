@@ -1,0 +1,53 @@
+quiz:
+- q: "¿Qué ofrece un Service que no tiene un pod?"
+  o: ["Un nombre y una IP que no cambian", "Más memoria", "Una copia de los datos", "Un disco"]
+  e: "Los pods van y vienen; el Service se queda."
+  ref: "2-qué-es-un-service"
+- q: "¿Cómo sabe un Service a qué pods enviar el tráfico?"
+  o: ["Por sus etiquetas", "Por su nombre", "Por su IP", "Por su nodo"]
+  e: "Lo indicas en `selector`."
+  ref: "2-qué-es-un-service"
+- q: "Un pod deja de estar listo. ¿Qué hace el Service?"
+  o: ["Lo saca de su lista de Endpoints", "Lo borra", "Le sigue enviando tráfico", "Cambia de IP"]
+  e: "Volverá a entrar cuando esté listo."
+  ref: "2-qué-es-un-service"
+- q: "¿Qué tipo tiene un Service si no lo indicas?"
+  o: ["ClusterIP", "NodePort", "LoadBalancer", "ExternalName"]
+  e: "Solo se llega desde dentro del clúster."
+  ref: "3-tipos-de-service"
+- q: "En un clúster sin nube, `EXTERNAL-IP` se queda en `<pending>`. ¿Por qué?"
+  o: ["Nada implementa el tipo LoadBalancer", "El pod está parado", "Falta el nombre", "El puerto está ocupado"]
+  e: "Se resuelve con MetalLB, NodePort o Ingress."
+  ref: "7-errores-típicos"
+- q: "¿Qué devuelve el DNS para un Service «headless»?"
+  o: ["Las IP de los pods", "Una IP virtual", "Nada", "La IP del nodo"]
+  e: "Se consigue con `clusterIP: None`."
+  ref: "5-services-sin-selector-y-headless"
+- q: "¿Cómo se llama desde otro espacio de nombres al Service `web` de `default`?"
+  o: ["`web.default`", "`web`", "`default.web`", "`localhost`"]
+  e: "Solo se puede usar el nombre corto dentro del mismo espacio."
+  ref: "4-el-dns-del-clúster"
+parejas:
+- ["`port`", "Puerto del Service"]
+- ["`targetPort`", "Puerto del contenedor"]
+- ["`nodePort`", "Puerto abierto en todos los nodos"]
+- ["ExternalName", "Alias DNS a algo de fuera"]
+- ["EndpointSlice", "Lista de los pods que reciben tráfico"]
+- ["kube-proxy", "Prepara la red en cada nodo"]
+caza:
+  titulo: "Service para una API que escucha en el 8080, con tres errores"
+  lineas:
+  - ["# Los pods llevan las etiquetas app: foguera y capa: api"]
+  - ["apiVersion: v1"]
+  - ["kind: Service"]
+  - ["metadata:"]
+  - ["  name: api"]
+  - ["spec:"]
+  - ["  type: NodePort"]
+  - ["  selector:"]
+  - ["    app: foguera"]
+  - ["    capa: frontal", "Los pods llevan capa: api. Con este selector no los encontraría."]
+  - ["  ports:"]
+  - ["    - port: 80"]
+  - ["      targetPort: 80", "El contenedor escucha en el 8080."]
+  - ["      nodePort: 8080", "Debe estar entre 30000 y 32767."]

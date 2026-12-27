@@ -1,0 +1,61 @@
+quiz:
+- q: "¿Qué ventaja tiene Ingress frente a un LoadBalancer por aplicación?"
+  o: ["Una sola entrada para todas", "Más memoria", "No necesita Services", "Guarda copias"]
+  e: "Además centraliza el HTTPS."
+  ref: "1-el-problema"
+- q: "¿Qué trabajo hace el controlador de Ingress?"
+  o: ["Leer las reglas y actuar como proxy", "Crear los pods", "Guardar los certificados en Git", "Elegir el nodo"]
+  e: "Sin él, las reglas no hacen nada."
+  ref: "2-controlador-y-reglas"
+- q: "¿En qué se fija el proxy para separar `socis` de `admin`, si comparten IP?"
+  o: ["En la cabecera `Host`", "En la IP del cliente", "En la hora", "En el navegador"]
+  e: "Por eso puedes probarlo con `curl -H 'Host: …'`."
+  ref: "3-reglas-por-nombre"
+- q: "Con `pathType: Exact` y `/api`, ¿qué petición coincide?"
+  o: ["`/api`", "`/api/socis`", "`/apis`", "`/`"]
+  e: "`Prefix` aceptaría también `/api/socis`."
+  ref: "4-reglas-por-ruta"
+- q: "La regla `/api` lleva al Service `api`. ¿Qué ruta recibe la aplicación al pedir `/api/socis`?"
+  o: ["`/api/socis`", "`/socis`", "`/`", "`/api`"]
+  e: "El prefijo no se quita, salvo que lo configures."
+  ref: "4-reglas-por-ruta"
+- q: "¿Qué hace cert-manager?"
+  o: ["Pide y renueva certificados", "Revisa contraseñas", "Crea dominios", "Instala Traefik"]
+  e: "Los guarda en Secrets."
+  ref: "5-https"
+- q: "Recibes un 503 al entrar por el Ingress. ¿Qué miras?"
+  o: ["Si el Service tiene Endpoints", "El fichero `/etc/hosts`", "La versión de kubectl", "El certificado"]
+  e: "Si faltara el nombre, el error sería otro."
+  ref: "7-errores-típicos"
+parejas:
+- ["IngressClass", "Dice qué controlador atiende la regla"]
+- ["Traefik", "Controlador que trae k3d"]
+- ["`kubernetes.io/tls`", "Tipo de Secret para un certificado"]
+- ["HTTPRoute", "Rutas de una aplicación en Gateway API"]
+- ["`.test`", "Dominio reservado para pruebas"]
+- ["404 de Traefik", "Ninguna regla coincide"]
+caza:
+  titulo: "Ingress de la web de socios, con tres errores"
+  lineas:
+  - ["# El Service web escucha en el puerto 80 y su contenedor, en el 8080"]
+  - ["apiVersion: networking.k8s.io/v1"]
+  - ["kind: Ingress"]
+  - ["metadata:"]
+  - ["  name: foguera"]
+  - ["  namespace: foguera"]
+  - ["spec:"]
+  - ["  ingressClassName: nginx   # clúster de k3d, sin instalar nada más", "El controlador de k3d es traefik. Con otra clase, nadie lo atiende."]
+  - ["  tls:"]
+  - ["    - hosts: [socis.foguera.test]"]
+  - ["      secretName: foguera-tls   # creado en default", "El Secret debe estar en el espacio de nombres del Ingress: foguera."]
+  - ["  rules:"]
+  - ["    - host: socis.foguera.test"]
+  - ["      http:"]
+  - ["        paths:"]
+  - ["          - path: /"]
+  - ["            pathType: Prefix"]
+  - ["            backend:"]
+  - ["              service:"]
+  - ["                name: web"]
+  - ["                port:"]
+  - ["                  number: 8080", "Se pone el puerto del Service, el 80."]

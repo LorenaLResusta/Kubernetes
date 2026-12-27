@@ -157,6 +157,9 @@ dades-db   Bound    pvc-3f2a9c1e-5b7d-4e2a-9f1c-8d6e4b2a7c90   1Gi        RWO   
 > `kubectl delete pvc` o `kubectl delete ns` con la política `Delete` **borran los datos sin preguntar**. Para datos importantes: copias de seguridad (sección 7) y, si quieres una red de seguridad, cambia la política del PV a `Retain`:
 > `kubectl patch pv <nombre-del-pv> -p '{"spec":{"persistentVolumeReclaimPolicy":"Retain"}}'`
 
+> [!WARNING]
+> **Antes de borrar un PVC o un espacio de nombres**, mira la columna `RECLAIM POLICY` de `kubectl get pv`. Si pone `Delete` y no tienes copia, para.
+
 ## 6. StatefulSet: para bases de datos
 
 Un Deployment trata a sus pods como **intercambiables** (nombres aleatorios, mismo volumen para todos). Una base de datos necesita lo contrario:
@@ -286,3 +289,6 @@ En la unidad 8 lo convertirás en un **CronJob** que se ejecuta solo cada noche.
 
 > [!NOTE]
 > **En el curso de especialización.** [Despliegue · UD04 · 6. Almacenamiento en Kubernetes](https://lorenalresusta.github.io/Despliegue-Contenedores/ud04-redes-almacenamiento/ud04-teoria/#6-almacenamiento-en-kubernetes) y práctica [4.6 · Almacenamiento dinámico con StorageClasses y NFS](https://lorenalresusta.github.io/Despliegue-Contenedores/ud04-redes-almacenamiento/ud04-practicas/#práctica-46--almacenamiento-dinámico-con-storageclasses-y-nfs). En Mantenimiento: [UD04 · 2. Qué hay que copiar](https://lorenalresusta.github.io/Mantenimiento-Contenedores/ud04-backup-actualizaciones/ud04-teoria/#2-qué-hay-que-copiar-en-un-sistema-de-contenedores), [5. Velero](https://lorenalresusta.github.io/Mantenimiento-Contenedores/ud04-backup-actualizaciones/ud04-teoria/#5-velero-copia-y-restauración-del-clúster) y [UD05 · 2. Lo que sobrevive a `kubectl delete`](https://lorenalresusta.github.io/Mantenimiento-Contenedores/ud05-terminacion/ud05-teoria/#2-lo-que-sobrevive-a-kubectl-delete).
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud06-almacenamiento/ud06-juego/): quiz, parejas y caza de errores.

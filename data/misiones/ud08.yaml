@@ -1,0 +1,58 @@
+quiz:
+- q: "¿Qué pasa cuando falla la `livenessProbe` varias veces?"
+  o: ["Se reinicia el contenedor", "El pod deja de recibir tráfico, sin más", "Se borra el Deployment", "Nada"]
+  e: "Sacarlo del Service es cosa de la `readinessProbe`."
+  ref: "1-en-marcha-no-es-funcionando"
+- q: "Una aplicación tarda un minuto en arrancar y se reinicia en bucle. ¿Qué añades?"
+  o: ["Una `startupProbe`", "Más réplicas", "Un Ingress", "Una cuota"]
+  e: "Las otras sondas esperan a que esta acierte."
+  ref: "1-en-marcha-no-es-funcionando"
+- q: "Un contenedor supera su límite de CPU. ¿Qué pasa?"
+  o: ["Va más lento", "Muere", "Se mueve de nodo", "Se duplica"]
+  e: "El límite que mata es el de memoria."
+  ref: "2-peticiones-y-límites"
+- q: "¿Para qué usa el planificador las peticiones?"
+  o: ["Para elegir un nodo con sitio", "Para cobrar", "Para frenar el pod", "Para reiniciarlo"]
+  e: "Cuenta lo reservado, no lo que se gasta en cada momento."
+  ref: "2-peticiones-y-límites"
+- q: "El Deployment tiene `replicas: 2` en su fichero y un HPA. ¿Qué problema da?"
+  o: ["Cada `apply` deshace lo que decidió el HPA", "No arranca", "Se duplica el gasto", "Ninguno"]
+  e: "Si usas HPA, quita `replicas` del manifiesto."
+  ref: "3-escalado-automático-hpa"
+- q: "¿Qué hace un LimitRange?"
+  o: ["Pone valores por defecto a quien no declara recursos", "Limita el número de nodos", "Cierra puertos", "Programa tareas"]
+  e: "Va bien junto con una ResourceQuota."
+  ref: "4-cuotas-por-espacio-de-nombres"
+- q: "¿Qué evita `concurrencyPolicy: Forbid`?"
+  o: ["Que empiece una tarea si la anterior no ha acabado", "Que la tarea falle", "Que se use de día", "Que otros la vean"]
+  e: "Así no se solapan dos copias de seguridad."
+  ref: "5-tareas-job-y-cronjob"
+parejas:
+- ["`readinessProbe`", "¿Puede atender ahora?"]
+- ["`requests`", "Lo que se reserva"]
+- ["`OOMKilled`", "Superó el límite de memoria"]
+- ["`BestEffort`", "El primero que se desaloja"]
+- ["CronJob", "Tarea con horario"]
+- ["`500m`", "Medio núcleo"]
+caza:
+  titulo: "Recursos y sondas de la web, con tres errores"
+  lineas:
+  - ["# La web pesa unos 60 Mi en uso normal"]
+  - ["resources:"]
+  - ["  requests:"]
+  - ["    cpu: 100m"]
+  - ["    memory: 64Mi"]
+  - ["  limits:"]
+  - ["    memory: 32Mi", "El límite no puede ser menor que la petición. Deja margen, por ejemplo 128Mi."]
+  - ["readinessProbe:"]
+  - ["  httpGet: {path: /, port: 80}"]
+  - ["  periodSeconds: 5"]
+  - ["livenessProbe:"]
+  - ["  httpGet: {path: /comprueba-base-de-datos, port: 80}", "La sonda de vida no comprueba dependencias. Si cae la base de datos, se reiniciarían todas las webs."]
+  - ["  periodSeconds: 10"]
+  - ["---"]
+  - ["# Copia de la base de datos a las 3 de la madrugada"]
+  - ["kind: CronJob"]
+  - ["spec:"]
+  - ["  schedule: \"3 * * * *\"", "Eso es el minuto 3 de cada hora. Sería \"0 3 * * *\"."]
+  - ["  timeZone: Europe/Madrid"]

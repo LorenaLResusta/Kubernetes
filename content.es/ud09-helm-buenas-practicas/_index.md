@@ -11,5 +11,6 @@ Instalar aplicaciones complejas con una orden, adaptar tus manifiestos a cada en
 |---|---|
 | [Aprende](/ud09-helm-buenas-practicas/ud09-teoria/) | Helm: charts, valores y releases; Kustomize; contexto de seguridad y Pod Security Standards; RBAC; NetworkPolicy; método de depuración; lista de comprobación |
 | [Practica](/ud09-helm-buenas-practicas/ud09-practicas/) | Instalar con Helm, tu propio chart, pruebas y producción con Kustomize, endurecer la foguera, aislar la base de datos y un reto de permisos |
+| [Juego](/ud09-helm-buenas-practicas/ud09-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Tiempo orientativo:** 4 horas.

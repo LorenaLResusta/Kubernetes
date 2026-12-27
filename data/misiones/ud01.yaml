@@ -1,0 +1,47 @@
+quiz:
+- q: "¿Qué hace un orquestador que Compose, en un solo equipo, no puede hacer?"
+  o: ["Pasar el trabajo a otra máquina si una falla", "Arrancar contenedores", "Leer un fichero YAML", "Usar imágenes de Docker Hub"]
+  e: "Vigila, reparte, sustituye y actualiza entre varias máquinas."
+  ref: "1-el-problema-compose-se-queda-corto"
+- q: "¿Sirven en Kubernetes las imágenes que construiste con Docker?"
+  o: ["Sí, sigue ejecutando contenedores", "No, hay que rehacerlas", "Solo las oficiales", "Solo las de Alpine"]
+  e: "Kubernetes organiza. Las imágenes son las mismas."
+  ref: "2-qué-es-kubernetes"
+- q: "¿Qué guarda etcd?"
+  o: ["El estado de todos los objetos del clúster", "Las imágenes", "Los registros de las aplicaciones", "Las copias de seguridad"]
+  e: "Es la libreta de pedidos del clúster."
+  ref: "3-las-piezas-de-un-clúster"
+- q: "¿Qué pieza arranca los contenedores en cada nodo?"
+  o: ["kubelet", "kube-scheduler", "etcd", "kube-apiserver"]
+  e: "Usa containerd e informa al API server."
+  ref: "3-las-piezas-de-un-clúster"
+- q: "¿Cuál de estas frases describe un estado deseado?"
+  o: ["Quiero tres copias de la web", "Arranca un contenedor", "Para el servidor", "Borra este fichero"]
+  e: "Dices qué quieres, no los pasos."
+  ref: "4-la-idea-clave-estado-deseado"
+- q: "¿Qué hace `kubectl port-forward`?"
+  o: ["Abre un túnel temporal desde tu equipo", "Publica la web en Internet", "Crea un Service", "Abre el cortafuegos"]
+  e: "Se cierra con Ctrl+C."
+  ref: "6-primer-despliegue-con-prisas"
+- q: "Quieres saber por qué un objeto está como está. ¿Qué verbo usas?"
+  o: ["`describe`", "`apply`", "`delete`", "`explain`"]
+  e: "Al final muestra los eventos, que suelen dar la respuesta."
+  ref: "7-cómo-se-habla-con-kubectl"
+parejas:
+- ["Nodo", "Máquina del clúster"]
+- ["kube-scheduler", "Elige el nodo de cada pod"]
+- ["controller-manager", "Compara lo que hay con lo que debería haber"]
+- ["CoreDNS", "Traduce nombres de Services a direcciones"]
+- ["`kubectl explain`", "Documentación de los campos"]
+- ["Autocuración", "Se repone solo lo que falla"]
+caza:
+  titulo: "Apuntes sobre el clúster, con tres errores"
+  lineas:
+  - ["1. Un clúster es un conjunto de nodos."]
+  - ["2. kubectl habla con el API server."]
+  - ["3. kubectl escribe directamente en etcd para ir más rápido.", "Todo pasa por el API server. Nadie toca etcd directamente."]
+  - ["4. El planificador elige el nodo de cada pod nuevo."]
+  - ["5. Kubernetes sustituye a los contenedores.", "Los organiza. Sigue ejecutando contenedores creados a partir de imágenes."]
+  - ["6. En k3d, cada nodo es un contenedor Docker."]
+  - ["7. Si borras un pod de un Deployment, hay que crearlo a mano.", "El clúster mantiene el número de copias y crea otro."]
+  - ["8. kubectl get pods -w sigue los cambios en directo."]

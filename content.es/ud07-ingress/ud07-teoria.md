@@ -247,6 +247,9 @@ spec:
 | HTTPS sirve un certificado `TRAEFIK DEFAULT CERT` | El Secret TLS no existe, está en otro espacio de nombres o el `host` no está en `tls.hosts` | El Secret debe estar en el **mismo espacio de nombres** que el Ingress |
 | El Ingress no tiene `ADDRESS` | Falta `ingressClassName` o no hay controlador | `kubectl get ingressclass` |
 
+> [!TIP]
+> **El código te dice dónde mirar.** Con un 404 de Traefik, revisa las reglas del Ingress. Con un 502 o un 503, las reglas van bien: revisa el Service y sus pods.
+
 ## 8. Resumen en cinco líneas
 
 1. Un controlador de Ingress (Traefik en k3d) es el proxy inverso único del clúster.
@@ -282,3 +285,6 @@ spec:
 
 > [!NOTE]
 > **En el curso de especialización.** [Despliegue · UD04 · 4. Entrada HTTP: Ingress y Gateway API](https://lorenalresusta.github.io/Despliegue-Contenedores/ud04-redes-almacenamiento/ud04-teoria/#4-entrada-http-ingress-y-gateway-api) y práctica [4.5 · Gateway API con Traefik y HTTPS](https://lorenalresusta.github.io/Despliegue-Contenedores/ud04-redes-almacenamiento/ud04-practicas/#práctica-45--gateway-api-con-traefik-y-https).
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud07-ingress/ud07-juego/): quiz, parejas y caza de errores.
