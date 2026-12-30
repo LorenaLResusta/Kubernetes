@@ -160,6 +160,8 @@ El `:8080` es solo porque k3d publicó el puerto 80 del clúster en el 8080 de t
             backend: {service: {name: web, port: {number: 80}}}
 ```
 
+{{< ilustra id="ud07-rutas" alt="Un solo punto de entrada. Las peticiones que empiezan por /api van al servicio api y el resto al servicio web. También se puede repartir por nombre: socis y admin." pie="El Ingress lee la dirección y decide a qué servicio va." >}}
+
 | `pathType` | `/api` coincide con… |
 |---|---|
 | `Prefix` | `/api`, `/api/`, `/api/socis` (pero no `/apis`) |

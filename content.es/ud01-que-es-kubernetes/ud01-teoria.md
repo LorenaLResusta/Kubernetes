@@ -28,6 +28,8 @@ Al final del curso de Docker tenías la aplicación de socios de la foguera func
 | La versión nueva tiene un fallo | Volver atrás a mano, deprisa y con nervios |
 | Un contenedor se queda colgado pero no se para | `restart` no lo detecta: sigue «en marcha» pero no responde |
 
+{{< ilustra id="ud01-compose-k8s" alt="Compose maneja contenedores en un solo servidor: si se apaga, todo para. Kubernetes reparte los contenedores en varios nodos: si uno cae, crea sus contenedores en otro." pie="Con un solo servidor, si cae, cae todo. Con varios nodos, el trabajo se muda." >}}
+
 Hace falta alguien que **vigile** continuamente, **reparta** el trabajo entre varias máquinas, **sustituya** lo que falla y **actualice** sin cortar. Ese alguien es un **orquestador**.
 
 ## 2. Qué es Kubernetes

@@ -17,6 +17,8 @@ bookToc: true
 3. Borra el ReplicaSet. ¿Qué pasa?
 4. Escala a 5 cambiando el fichero.
 
+{{< ilustra id="ud03-p-replicas" alt="Lo que se va a ver en el ejercicio: un Deployment crea un ReplicaSet y este crea los pods." pie="Los tres niveles que debes localizar con kubectl get." >}}
+
 {{% details "Solución" %}}
 ```yaml
 apiVersion: apps/v1

@@ -121,6 +121,8 @@ web-6b8d9c7f5-k2x9q    1m           12Mi
 web-6b8d9c7f5-r7mzt    1m           11Mi
 ```
 
+{{< ilustra id="ud08-recursos" alt="La petición de memoria, 128 megas, es lo que se reserva. El límite, 256, es lo máximo. Entre los dos el pod puede crecer si el nodo tiene sitio. Si pasa del límite de memoria, se mata y se reinicia. Con la CPU solo se frena." pie="Petición: lo que te guardan. Límite: hasta dónde te dejan." >}}
+
 > [!TIP]
 > Cómo elegir los valores: mira con `kubectl top` cuánto consume en uso normal, pon la **petición** cerca de ese valor y el **límite de memoria** con margen (entre 1,5 y 2 veces). Muchos equipos no ponen límite de CPU para no frenar picos, pero **siempre** límite de memoria.
 
@@ -239,6 +241,8 @@ Con una cuota de CPU o memoria, **todo pod** del espacio tiene que declarar peti
 ## 5. Tareas: Job y CronJob
 
 Un Deployment mantiene procesos que **no terminan**. Para algo que se ejecuta **hasta acabar** (una migración, una copia de seguridad) está el **Job**; para repetirlo según un horario, el **CronJob** (mismo formato que `cron`).
+
+{{< ilustra id="ud08-job" alt="Un Deployment mantiene el pod siempre en marcha. Un Job lo arranca, hace su tarea y termina. Un CronJob lanza un Job a una hora fija, por ejemplo cada noche." pie="Siempre en marcha, una vez o a su hora." >}}
 
 ```yaml
 apiVersion: batch/v1

@@ -20,6 +20,8 @@ bookToc: true
 
 Un espacio de nombres es una **carpeta** dentro del clúster. Sirve para separar proyectos, equipos o entornos (pruebas y producción) y para poner permisos y cuotas a cada uno.
 
+{{< ilustra id="ud05-namespaces" alt="Un clúster con dos espacios de nombres, pruebas y producción. En los dos hay un pod llamado web y no chocan, porque cada uno está en su espacio." pie="Mismo nombre, distinto espacio: no chocan." >}}
+
 ```bash
 kubectl get namespaces
 ```
@@ -201,6 +203,8 @@ Se usa igual que un ConfigMap, cambiando `configMapRef` por `secretRef` y `confi
 ```bash
 kubectl get secret socis-bd -n foguera -o yaml
 ```
+
+{{< ilustra id="ud05-secret" alt="La contraseña sol123 aparece en el Secret como c29sMTIz. Parece cifrada, pero es solo base64: cualquiera la convierte de vuelta con una orden y sin clave." pie="base64 no necesita clave: se deshace con una orden." >}}
 
 ```yaml
 data:
