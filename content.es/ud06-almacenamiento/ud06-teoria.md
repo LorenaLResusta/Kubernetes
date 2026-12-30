@@ -172,6 +172,8 @@ Un Deployment trata a sus pods como **intercambiables** (nombres aleatorios, mis
 | Nombre DNS propio | No | Sí, con un Service *headless*: `db-0.db.foguera.svc.cluster.local` |
 | Para | Webs, API | Bases de datos, colas, cualquier cosa con identidad y disco |
 
+{{< ilustra id="ud06-statefulset" alt="En un Deployment los pods tienen nombres al azar y son intercambiables. En un StatefulSet tienen nombre fijo, db-0, db-1, y cada uno conserva su propio volumen al recrearse." pie="Cada pod con su nombre y su disco, siempre los mismos." >}}
+
 ```yaml
 apiVersion: v1
 kind: Service

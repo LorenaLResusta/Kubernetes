@@ -161,6 +161,8 @@ kubectl delete -f pod-web.yaml        # o: kubectl delete pod web
 
 Las **etiquetas** (*labels*) son parejas `clave: valor` que pegas a cualquier objeto. No hacen nada por sí mismas, pero son la forma en que Kubernetes **agrupa y encuentra** cosas: los Services y los Deployments eligen «sus» pods por etiquetas.
 
+{{< ilustra id="ud02-etiquetas" alt="Cuatro pods con etiquetas. El selector app igual a web elige los dos pods que llevan esa etiqueta, estén donde estén y se llamen como se llamen." pie="Se elige por la etiqueta, no por el nombre." >}}
+
 ```bash
 kubectl get pods --show-labels
 kubectl get pods -l app=foguera                 # filtrar
@@ -271,6 +273,8 @@ spec:
         - name: html
           mountPath: /html
 ```
+
+{{< ilustra id="ud02-sidecar" alt="Un pod con dos contenedores. Uno escribe la web en una carpeta compartida y el otro, nginx, la sirve. Comparten la IP, los volúmenes y la vida: nacen y mueren juntos." pie="Dentro del pod, los dos comparten carpeta e IP." >}}
 
 ```bash
 kubectl apply -f reloj.yaml

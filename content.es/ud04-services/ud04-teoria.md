@@ -22,6 +22,8 @@ bookToc: true
 kubectl get pods -l app=foguera -o wide
 ```
 
+{{< ilustra id="ud04-service" alt="Los pods cambian de IP cada vez que se crean. Sin Service, la web apunta a una IP que ya no existe. Con un Service, la web llama siempre al mismo nombre y él reparte entre los pods que haya." pie="Los pods van y vienen; el nombre del Service no cambia." >}}
+
 ```text
 NAME                   READY   STATUS    IP          NODE
 web-7f9b8c5d4e-2hfjk   1/1     Running   10.42.1.9   k3d-curso-agent-0
@@ -140,6 +142,8 @@ pasos:
 | **NodePort** | Fuera, en `IP-de-cualquier-nodo:30000–32767` | Pruebas, laboratorios | `-p 30080:80`, pero en todos los nodos |
 | **LoadBalancer** | Fuera, con una IP propia | Publicar un servicio en la nube (el proveedor crea un balanceador) | — |
 | *Ingress* (no es un tipo, unidad 7) | Fuera, por HTTP/HTTPS con nombres de dominio | Webs: **la forma habitual** | Proxy inverso delante |
+
+{{< ilustra id="ud04-tipos-service" alt="Tres tipos de Service. ClusterIP solo se ve dentro del clúster. NodePort abre un puerto alto en cada nodo. LoadBalancer da una dirección externa propia, normalmente en la nube." pie="De dentro hacia fuera: cada tipo llega más lejos." >}}
 
 ### NodePort
 

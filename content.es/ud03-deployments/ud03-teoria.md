@@ -214,6 +214,8 @@ pasos:
 kubectl rollout history deployment web
 ```
 
+{{< ilustra id="ud03-rollback" alt="Un Deployment guarda sus versiones. La revisión 1 usa la 1.0, la 2 la 1.1 y la 3 la 1.2, que falla. rollout undo vuelve a la revisión 2 en segundos." pie="Las versiones anteriores siguen guardadas: volver es una orden." >}}
+
 ```text
 deployment.apps/web
 REVISION  CHANGE-CAUSE
